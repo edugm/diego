@@ -1,3 +1,16 @@
 runtime: php81
 
 env: standard
+
+handlers:
+  - url: /metodo-de-trabajo
+    script: working_method.php
+
+  - url: /en/working-method
+    script: working_method.php
+
+  - url: /entrenamiento-de-fuerza
+    script: strength.php
+
+  - url: /en/strength-training
+    script: strength.php
