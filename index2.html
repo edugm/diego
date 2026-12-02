@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MOVENT Studio | Fuerza · Movimiento · Atención</title>
+
+    <!-- Fuentes Editoriales: Playfair Display + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* VARIABLES DE DISEÑO EDITORIAL & PALETA DE COLOR */
+      :root {
+        --bg-main: #f9f8f6; /* Blanco roto premium */
+        --bg-card: #f2effb; /* Gris claro con matiz cálido */
+        --text-main: #141414; /* Negro carbón mate */
+        --text-muted: #666460; /* Gris medio editorial */
+        --stone-gray: #8a8884; /* Gris piedra acento */
+        --stone-light: #e8e5e0; /* LÍnea sutil de separación */
+        --accent-dark: #222220; /* Negro suave para bloques secundarios */
+
+        --font-serif: "Playfair Display", Georgia, serif;
+        --font-sans: "Inter", -apple-system, sans-serif;
+
+        --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* RESET BASE */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--bg-main);
+        color: var(--text-main);
+        font-family: var(--font-sans);
+        font-weight: 300;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+      }
+
+      /* NAUVEGACIÓN MINIMALISTA */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 2rem 4rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 100;
+        background: linear-gradient(
+          to bottom,
+          rgba(249, 248, 246, 0.9),
+          rgba(249, 248, 246, 0)
+        );
+        backdrop-filter: blur(4px);
+      }
+
+      .logo {
+        font-family: var(--font-serif);
+        font-size: 1.4rem;
+        letter-spacing: 0.2em;
+        font-weight: 500;
+        text-transform: uppercase;
+        color: var(--text-main);
+        text-decoration: none;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 3rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: var(--text-main);
+        text-decoration: none;
+        font-size: 0.85rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        transition: var(--transition-smooth);
+        opacity: 0.7;
+      }
+
+      .nav-links a:hover {
+        opacity: 1;
+      }
+
+      /* HERO EDITORIAL A PANTALLA COMPLETA */
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        padding: 8rem 4rem 4rem 4rem;
+        align-items: center;
+        gap: 4rem;
+      }
+
+      .hero-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        opacity: 0.12;
+        filter: grayscale(100%);
+      }
+
+      .hero-bg img {
+        width: 100%;
+        height: 100%;
+      }
+
+      .hero-content {
+        max-width: 720px;
+      }
+
+      .hero-subtitle {
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.25em;
+        color: var(--stone-gray);
+        margin-bottom: 2rem;
+        display: block;
+      }
+
+      .hero-title {
+        font-family: var(--font-serif);
+        font-size: clamp(2.8rem, 5vw, 4.2rem);
+        font-weight: 400;
+        line-height: 1.15;
+        margin-bottom: 2rem;
+        letter-spacing: -0.02em;
+      }
+
+      .hero-manifesto {
+        font-size: 1.1rem;
+        color: var(--text-muted);
+        margin-bottom: 2.5rem;
+        max-width: 580px;
+      }
+
+      .hero-manifesto p {
+        margin-bottom: 0.5rem;
+      }
+
+      /* FORMULARIO DE CAPTACIÓN EN HERO */
+      .hero-form-wrapper {
+        background: #ffffff;
+        padding: 3rem;
+        border-radius: 4px;
+        border: 1px solid var(--stone-light);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.03);
+      }
+
+      .hero-form-wrapper h3 {
+        font-family: var(--font-serif);
+        font-size: 1.4rem;
+        font-weight: 400;
+        margin-bottom: 0.5rem;
+      }
+
+      .hero-form-wrapper p {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin-bottom: 2rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.2rem;
+      }
+
+      .form-group label {
+        display: block;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--stone-gray);
+        margin-bottom: 0.4rem;
+      }
+
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        width: 100%;
+        padding: 0.9rem;
+        border: 1px solid var(--stone-light);
+        background: var(--bg-main);
+        color: var(--text-main);
+        font-family: var(--font-sans);
+        font-size: 0.9rem;
+        outline: none;
+        transition: var(--transition-smooth);
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        border-color: var(--text-main);
+      }
+
+      .btn-submit {
+        width: 100%;
+        padding: 1.1rem;
+        background: var(--text-main);
+        color: #ffffff;
+        border: none;
+        font-family: var(--font-sans);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        cursor: pointer;
+        transition: var(--transition-smooth);
+        margin-top: 1rem;
+      }
+
+      .btn-submit:hover {
+        background: var(--stone-gray);
+      }
+
+      /* ESTRUCTURA GENERAL DE SECCIONES */
+      section {
+        padding: 8rem 4rem;
+      }
+
+      .section-header {
+        margin-bottom: 5rem;
+      }
+
+      .section-tag {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.25em;
+        color: var(--stone-gray);
+        margin-bottom: 1rem;
+        display: block;
+      }
+
+      .section-title {
+        font-family: var(--font-serif);
+        font-size: clamp(2rem, 3.5vw, 2.8rem);
+        font-weight: 400;
+        line-height: 1.2;
+      }
+
+      /* SECCIÓN CAPACIDAD VITAL */
+      .vital-capacity {
+        border-top: 1px solid var(--stone-light);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6rem;
+        align-items: start;
+      }
+
+      .vital-list {
+        list-style: none;
+        margin: 2rem 0;
+        border-left: 1px solid var(--stone-light);
+        padding-left: 1.5rem;
+      }
+
+      .vital-list li {
+        margin-bottom: 0.6rem;
+        color: var(--text-muted);
+        font-size: 1rem;
+      }
+
+      .vital-quote {
+        font-family: var(--font-serif);
+        font-size: 1.8rem;
+        line-height: 1.4;
+        font-style: italic;
+        color: var(--text-main);
+        margin-top: 2rem;
+        border-top: 1px solid var(--stone-light);
+        padding-top: 2rem;
+      }
+
+      /* SECCIÓN LOS 3 ELEMENTOS */
+      .elements-section {
+        background-color: #ffffff;
+        border-top: 1px solid var(--stone-light);
+        border-bottom: 1px solid var(--stone-light);
+      }
+
+      .elements-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3rem;
+        margin-top: 3rem;
+      }
+
+      .element-card {
+        padding: 2.5rem;
+        background: var(--bg-main);
+        border: 1px solid var(--stone-light);
+        transition: var(--transition-smooth);
+      }
+
+      .element-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.04);
+      }
+
+      .element-number {
+        font-family: var(--font-serif);
+        font-size: 1.2rem;
+        color: var(--stone-gray);
+        margin-bottom: 1.5rem;
+        display: block;
+      }
+
+      .element-card h3 {
+        font-family: var(--font-serif);
+        font-size: 1.6rem;
+        margin-bottom: 0.5rem;
+        font-weight: 400;
+      }
+
+      .element-subtitle {
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--stone-gray);
+        margin-bottom: 1.5rem;
+        display: block;
+      }
+
+      .element-card p {
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        margin-bottom: 1rem;
+      }
+
+      /* NUESTRAS CLASES / PROGRAMAS */
+      .classes-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.5rem;
+      }
+
+      .class-card {
+        background: #ffffff;
+        border: 1px solid var(--stone-light);
+        overflow: hidden;
+        transition: var(--transition-smooth);
+      }
+
+      .class-card:hover {
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+      }
+
+      .class-image {
+        height: 280px;
+        width: 100%;
+        filter: grayscale(30%);
+        transition: var(--transition-smooth);
+      }
+
+      .class-card:hover .class-image {
+        filter: grayscale(0%);
+        transform: scale(1.03);
+      }
+
+      .class-image-container {
+        overflow: hidden;
+      }
+
+      .class-content {
+        padding: 2.5rem;
+      }
+
+      .class-content h3 {
+        font-family: var(--font-serif);
+        font-size: 1.8rem;
+        font-weight: 400;
+        margin-bottom: 0.5rem;
+        letter-spacing: 0.05em;
+      }
+
+      .class-tagline {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--text-main);
+        margin-bottom: 1rem;
+      }
+
+      .class-content p {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      /* RESPIRACIÓN (EDITORIAL SPLIT) */
+      .breath-section {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 5rem;
+        align-items: center;
+        background: #ffffff;
+        border-top: 1px solid var(--stone-light);
+        border-bottom: 1px solid var(--stone-light);
+      }
+
+      .breath-image {
+        height: 600px;
+        width: 100%;
+        filter: grayscale(20%);
+      }
+
+      .breath-text h2 {
+        font-family: var(--font-serif);
+        font-size: 2.4rem;
+        font-weight: 400;
+        margin-bottom: 2rem;
+        line-height: 1.2;
+      }
+
+      .breath-text p {
+        color: var(--text-muted);
+        margin-bottom: 1.5rem;
+        font-size: 1.05rem;
+      }
+
+      .breath-highlight {
+        font-family: var(--font-serif);
+        font-size: 1.3rem;
+        color: var(--text-main);
+        border-left: 2px solid var(--text-main);
+        padding-left: 1.5rem;
+        margin: 2rem 0;
+        font-style: italic;
+      }
+
+      /* METODOLOGÍA & ATENCIÓN REAL */
+      .methodology-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 4rem;
+      }
+
+      .method-box {
+        border-top: 1px solid var(--stone-light);
+        padding-top: 2rem;
+      }
+
+      .method-box h3 {
+        font-family: var(--font-serif);
+        font-size: 1.6rem;
+        font-weight: 400;
+        margin-bottom: 1.5rem;
+      }
+
+      .method-list {
+        list-style: none;
+        margin-bottom: 1.5rem;
+      }
+
+      .method-list li {
+        color: var(--text-muted);
+        margin-bottom: 0.5rem;
+        position: relative;
+        padding-left: 1rem;
+      }
+
+      .method-list li::before {
+        content: "—";
+        position: absolute;
+        left: 0;
+        color: var(--stone-gray);
+      }
+
+      /* EVENTOS Y LONGEVIDAD */
+      .lifestyle-section {
+        background-color: var(--accent-dark);
+        color: #f9f8f6;
+      }
+
+      .lifestyle-section .section-tag {
+        color: var(--stone-gray);
+      }
+
+      .lifestyle-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6rem;
+        margin-top: 3rem;
+      }
+
+      .events-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        margin-top: 2rem;
+      }
+
+      .event-pill {
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+        letter-spacing: 0.05em;
+        border-radius: 40px;
+      }
+
+      .longevity-card h3 {
+        font-family: var(--font-serif);
+        font-size: 2rem;
+        font-weight: 400;
+        margin-bottom: 1.5rem;
+      }
+
+      .longevity-card p {
+        color: #a0a09c;
+        margin-bottom: 1.5rem;
+      }
+
+      /* PIE / MANIFIESTO FINAL */
+      .footer-manifesto {
+        text-align: center;
+        padding: 10rem 4rem 6rem 4rem;
+        background: var(--bg-main);
+      }
+
+      .footer-manifesto h2 {
+        font-family: var(--font-serif);
+        font-size: clamp(2.5rem, 4.5vw, 3.8rem);
+        font-weight: 400;
+        line-height: 1.2;
+        max-width: 900px;
+        margin: 0 auto 2rem auto;
+      }
+
+      .footer-subtitle {
+        font-size: 0.85rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--stone-gray);
+        margin-bottom: 3rem;
+      }
+
+      .footer-brand-values {
+        display: flex;
+        justify-content: center;
+        gap: 3rem;
+        font-size: 0.8rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--text-main);
+        border-top: 1px solid var(--stone-light);
+        padding-top: 3rem;
+        margin-top: 4rem;
+      }
+
+      /* RESPONSIVE DESIGN */
+      @media (max-width: 1024px) {
+        .hero,
+        .vital-capacity,
+        .breath-section,
+        .lifestyle-grid,
+        .methodology-grid {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+        .elements-grid,
+        .classes-grid {
+          grid-template-columns: 1fr;
+        }
+        section {
+          padding: 5rem 2rem;
+        }
+        nav {
+          padding: 1.5rem 2rem;
+        }
+        .hero {
+          padding: 7rem 2rem 3rem 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVEGACIÓN EDITORIAL -->
+    <nav>
+      <a href="#" class="logo">Movent</a>
+      <ul class="nav-links">
+        <li><a href="#filosofia">Filosofía</a></li>
+        <li><a href="#practicas">Prácticas</a></li>
+        <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#longevidad">Longevidad</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO SECTION CON FORMULARIO INTEGRADO -->
+    <section class="hero">
+      <div class="hero-bg">
+        <img
+          src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1920&q=80"
+          alt="Entrenador trabajando con cliente de manera individual"
+        />
+      </div>
+
+      <div class="hero-content">
+        <span class="hero-subtitle">Fuerza · Movimiento · Atención</span>
+        <h1 class="hero-title">
+          Entrena para tener más recursos. Muévete para saber utilizarlos.
+        </h1>
+        <div class="hero-manifesto">
+          <p>Aprende a sentir tu cuerpo para responder mejor.</p>
+        </div>
+      </div>
+
+      <!-- Formulario de Captación Integrado -->
+      <div class="hero-form-wrapper">
+        <h3>Iniciar Valoración</h3>
+        <p>
+          Cuéntanos sobre tu momento vital para agendar una consulta de
+          valoración individual.
+        </p>
+        <form onsubmit="event.preventDefault()">
+          <div class="form-group">
+            <label>Nombre Completo</label>
+            <input type="text" placeholder="Ej. Sofia Alarcón" required />
+          </div>
+          <div class="form-group">
+            <label>Email de Contacto</label>
+            <input type="email" placeholder="sofia@ejemplo.com" required />
+          </div>
+          <div class="form-group">
+            <label>¿Cómo es tu ritmo de vida actual?</label>
+            <textarea
+              rows="3"
+              placeholder="Trabajo, carga diaria, experiencias previas..."
+            ></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Solicitar Entrevista</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SECCIÓN ¿QUÉ ES LA CAPACIDAD VITAL? -->
+    <section id="filosofia" class="vital-capacity">
+      <div>
+        <span class="section-tag">Concepto Central</span>
+        <h2 class="section-title">¿Qué es la capacidad vital?</h2>
+        <p
+          style="margin-top: 2rem; color: var(--text-muted); font-size: 1.1rem"
+        >
+          Es el margen que tiene tu organismo para responder a las demandas de
+          la vida, recuperarse y seguir funcionando bien.
+        </p>
+      </div>
+
+      <div>
+        <p
+          style="
+            color: var(--stone-gray);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+          "
+        >
+          Para qué entrenamos:
+        </p>
+        <ul class="vital-list">
+          <li>Entrenar.</li>
+          <li>Trabajar.</li>
+          <li>Pensar con claridad.</li>
+          <li>Cuidar.</li>
+          <li>Jugar.</li>
+          <li>Moverte.</li>
+          <li>Afrontar momentos difíciles.</li>
+          <li>Descansar y volver a estar preparado.</li>
+        </ul>
+
+        <p style="color: var(--text-muted); margin-bottom: 1rem">
+          No queremos simplemente añadir otra demanda a tu semana. Queremos que
+          el entrenamiento aumente los recursos con los que afrontas todo lo
+          demás.
+        </p>
+
+        <div class="vital-quote">
+          "No se trata de hacer cada vez más. Se trata de que la vida te cueste
+          cada vez menos."
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN LOS 3 ELEMENTOS -->
+    <section class="elements-section">
+      <div class="section-header">
+        <span class="section-tag">Pilares Fundamentales</span>
+        <h2 class="section-title">Los 3 Elementos</h2>
+        <p style="color: var(--text-muted); margin-top: 0.5rem">
+          Nuestra forma de trabajar parte de tres pilares estructurados:
+        </p>
+      </div>
+
+      <div class="elements-grid">
+        <!-- 1. Fuerza -->
+        <div class="element-card">
+          <span class="element-number">01</span>
+          <h3>Fuerza</h3>
+          <span class="element-subtitle">Construye recursos</span>
+          <p>
+            La fuerza es una de las capacidades fundamentales para mantener
+            nuestra autonomía a lo largo de la vida.
+          </p>
+          <p>
+            Entrenamos para desarrollar músculo, ser más capaz y construir un
+            cuerpo más resistente. Pero no ganamos fuerza únicamente para
+            levantar más peso.
+          </p>
+          <p>Creamos fuerza que puedas utilizar con más control.</p>
+        </div>
+
+        <!-- 2. Movimiento -->
+        <div class="element-card">
+          <span class="element-number">02</span>
+          <h3>Movimiento</h3>
+          <span class="element-subtitle">Amplía tus posibilidades</span>
+          <p>
+            Un cuerpo capaz no solo necesita fuerza. Necesita movilidad,
+            coordinación, equilibrio y diferentes maneras de resolver una misma
+            situación.
+          </p>
+          <p>
+            Exploramos el movimiento para conservar y ampliar las posibilidades
+            del cuerpo.
+          </p>
+          <p>
+            Porque envejecer bien no consiste únicamente en mantener músculo.
+            También consiste en seguir teniendo capacidad de movimiento en
+            diferentes contextos.
+          </p>
+        </div>
+
+        <!-- 3. Atención -->
+        <div class="element-card">
+          <span class="element-number">03</span>
+          <h3>Atención</h3>
+          <span class="element-subtitle"
+            >Aprende a percibir para responder mejor</span
+          >
+          <p>La atención conecta todo lo anterior.</p>
+          <p>
+            Percibir tu respiración. Tu tensión. Tu posición. Tu equilibrio. Tu
+            esfuerzo. Tu fatiga. Tu entorno.
+          </p>
+          <p>
+            Cuanta más información eres capaz de percibir, más precisa puede ser
+            tu respuesta.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN NUESTRAS CLASES / TARJETAS LIMPIAS CON FOTOGRAFÍA -->
+    <section id="practicas">
+      <div class="section-header">
+        <span class="section-tag">Metodología de Grupo Reducido</span>
+        <h2 class="section-title">Nuestras Clases</h2>
+      </div>
+
+      <div class="classes-grid">
+        <!-- Clase 1: Strength -->
+        <div class="class-card">
+          <div class="class-image-container">
+            <img
+              src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80"
+              alt="Entrenamiento de fuerza"
+              class="class-image"
+            />
+          </div>
+          <div class="class-content">
+            <h3>STRENGTH</h3>
+            <p class="class-tagline">Construir un cuerpo fuerte y útil.</p>
+            <p>
+              Fuerza, masa muscular, estabilidad, movimientos unilaterales,
+              cargas externas, peso corporal y potencia. Una práctica medible y
+              ajustada al nivel de cada persona.
+            </p>
+          </div>
+        </div>
+
+        <!-- Clase 2: The Move -->
+        <div class="class-card">
+          <div class="class-image-container">
+            <img
+              src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&w=800&q=80"
+              alt="Exploración de movimiento"
+              class="class-image"
+            />
+          </div>
+          <div class="class-content">
+            <h3>THE MOVE</h3>
+            <p class="class-tagline">
+              Moverte mejor significa tener más posibilidades.
+            </p>
+            <p>
+              Movilidad, coordinación, desplazamientos en el suelo, equilibrio,
+              control corporal y exploración del movimiento. Practicamos para
+              disponer de un cuerpo capaz de encontrar soluciones ante cualquier
+              contexto cotidiano o deportivo.
+            </p>
+          </div>
+        </div>
+
+        <!-- Clase 3: Handstand -->
+        <div class="class-card">
+          <div class="class-image-container">
+            <img
+              src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80"
+              alt="Práctica de pino y equilibrio"
+              class="class-image"
+            />
+          </div>
+          <div class="class-content">
+            <h3>HANDSTAND</h3>
+            <p class="class-tagline">Fuerza. Control. Atención.</p>
+            <p>
+              El equilibrio sobre las manos es mucho más que conseguir una
+              posición. Es una práctica donde confluyen movilidad, fuerza,
+              conciencia corporal, equilibrio, consistencia y atención.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESPIRACIÓN (EDITORIAL EDITORIAL SPLIT) -->
+    <section class="breath-section">
+      <img
+        src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1000&q=80"
+        alt="Práctica de respiración enfocada"
+        class="breath-image"
+      />
+      <div class="breath-text">
+        <span class="section-tag">Herramienta Transversal</span>
+        <h2>La respiración forma parte del entrenamiento</h2>
+        <p>
+          No entendemos la respiración como algo separado del movimiento. Está
+          presente en todas nuestras prácticas.
+        </p>
+        <p>
+          La utilizamos para observar cómo llegas, mejorar determinadas
+          posiciones, gestionar el esfuerzo, recuperar entre estímulos y
+          facilitar la transición después del entrenamiento.
+        </p>
+
+        <div class="breath-highlight">
+          "Con el tiempo empiezas a reconocer algo importante: tu respiración
+          también te informa de cómo estás respondiendo."
+        </div>
+
+        <p style="font-size: 0.95rem; color: var(--stone-gray)">
+          Y lo que aprendes entrenando puede acompañarte fuera del estudio
+          Movent.
+        </p>
+      </div>
+    </section>
+
+    <!-- PROCESO: ANTES DE EMPEZAR & ATENCIÓN REAL -->
+    <section id="proceso">
+      <div class="section-header">
+        <span class="section-tag">Acompañamiento Personalizado</span>
+        <h2 class="section-title">El Proceso de Valoración</h2>
+      </div>
+
+      <div class="methodology-grid">
+        <!-- Bloque 1: Entrevista inicial -->
+        <div class="method-box">
+          <h3>Antes de empezar, queremos conocerte</h3>
+          <p style="color: var(--text-muted); margin-bottom: 1rem">
+            Cada persona llega con una historia diferente:
+          </p>
+          <ul class="method-list">
+            <li>Trabajo y carga laboral</li>
+            <li>Entorno familiar y descanso</li>
+            <li>Gestión del estrés</li>
+            <li>Lesiones y experiencias anteriores</li>
+            <li>Energía disponible y expectativas</li>
+          </ul>
+          <p style="color: var(--text-muted)">
+            Por eso el proceso no empieza preguntando únicamente:
+            <em>“¿Qué quieres conseguir?”</em>. También queremos saber:
+            <em>“¿Cómo es tu vida ahora?”</em>. La entrevista inicial nos
+            permite entender tu contexto para buscar las intervenciones de mayor
+            impacto.
+          </p>
+        </div>
+
+        <!-- Bloque 2: Evaluación continua -->
+        <div class="method-box">
+          <h3>Observamos cómo respondes</h3>
+          <p style="color: var(--text-muted); margin-bottom: 1.5rem">
+            Progresar no significa únicamente levantar más peso o realizar
+            movimientos más difíciles. También observamos energía, recuperación,
+            sueño y percepción del esfuerzo.
+          </p>
+          <div
+            style="
+              background: var(--bg-card);
+              padding: 1.5rem;
+              border-left: 2px solid var(--stone-gray);
+              margin-bottom: 1.5rem;
+            "
+          >
+            <p style="font-style: italic; color: var(--text-main)">
+              "Un programa puede estar funcionando sobre el papel mientras la
+              persona cada vez tiene menos energía. La pregunta que repetimos
+              durante el proceso es sencilla: ¿Cómo estás respondiendo?"
+            </p>
+          </div>
+          <p style="color: var(--text-muted)">
+            <strong>Atención Real:</strong> Nos movemos en grupos reducidos. Tu
+            experiencia, tu movilidad y tu momento vital importan para adaptar
+            el estímulo exacto a cada sesión.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LONGEVIDAD & EVENTOS (SECCIÓN TIPO "DARK EDITORIAL") -->
+    <section id="longevidad" class="lifestyle-section">
+      <div class="lifestyle-grid">
+        <div>
+          <span class="section-tag">Cultura & Divulgación</span>
+          <h2
+            style="
+              font-family: var(--font-serif);
+              font-size: 2.2rem;
+              font-weight: 400;
+              margin-bottom: 1.5rem;
+            "
+          >
+            Eventos y Talleres
+          </h2>
+          <p style="color: #a0a09c">
+            La salud no termina cuando acaba el entrenamiento. Por eso Movent
+            también es un espacio para aprender a través de encuentros y
+            profesionales colaboradores.
+          </p>
+          <div class="events-tags">
+            <span class="event-pill">Manejo del estrés</span>
+            <span class="event-pill">Sueño y recuperación</span>
+            <span class="event-pill">Fuerza y longevidad</span>
+            <span class="event-pill">Salud metabólica</span>
+            <span class="event-pill">Mujer +40 y menopausia</span>
+            <span class="event-pill">Movilidad articular</span>
+            <span class="event-pill">Hábitos y ritmos diarios</span>
+          </div>
+        </div>
+
+        <div class="longevity-card">
+          <span class="section-tag">Visión a Largo Plazo</span>
+          <h3>Longevidad</h3>
+          <p>
+            Para nosotros longevidad no significa simplemente vivir más años.
+            Significa conservar capacidad durante esos años.
+          </p>
+          <p>
+            Levantarte del suelo. Cargar peso. Caminar durante horas. Jugar con
+            tus hijos o nietos. Aprender movimientos nuevos. Mantener
+            equilibrio. Seguir siendo autónomo.
+          </p>
+          <p style="color: #ffffff; font-style: italic; margin-top: 1.5rem">
+            "No entrenamos pensando únicamente en el cuerpo que tienes hoy. Nos
+            movemos pensando también en el cuerpo que quieres seguir teniendo
+            dentro de 10, 20 o 30 años."
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN FINAL Y MANIFIESTO DE CIERRE -->
+    <footer class="footer-manifesto">
+      <span class="footer-subtitle">Movent Studio</span>
+      <h2>
+        "No necesitas convertir el entrenamiento en el centro de tu vida. Nos
+        movemos para que tengas capacidad para vivirla con más ganas."
+      </h2>
+
+      <div class="footer-brand-values">
+        <span>MOVE</span>
+        <span>·</span>
+        <span>STRONG</span>
+        <span>·</span>
+        <span>AWARE</span>
+      </div>
+    </footer>
+  </body>
+</html>

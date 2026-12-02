@@ -11,5 +11,9 @@
   "license": "ISC",
   "dependencies": {
     "flatpickr": "^4.6.13"
+  },
+  "devDependencies": {
+    "@prettier/plugin-php": "^0.25.0",
+    "prettier": "^3.9.6"
   }
 }

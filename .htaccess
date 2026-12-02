@@ -1,0 +1,17 @@
+RewriteEngine On
+
+<FilesMatch "^\.env(\..*)?$">
+    Require all denied
+</FilesMatch>
+
+RewriteRule ^metodo-de-trabajo/?$ working_method.php [L]
+RewriteRule ^en/working-method/?$ working_method.php [L]
+
+RewriteRule ^entrenamiento-de-fuerza/?$ strength.php [L]
+RewriteRule ^en/strength-training/?$ strength.php [L]
+
+RewriteRule ^filosofia-movent/?$ philosophy.php [L]
+RewriteRule ^en/movent-philosophy/?$ philosophy.php [L]
+
+RewriteRule ^como-trabajamos/?$ how_we_work.php [L]
+RewriteRule ^en/how-we-work/?$ how_we_work.php [L]
