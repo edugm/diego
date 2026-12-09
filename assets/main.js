@@ -3,9 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (bookingForm) {
     const bookingMessage = document.querySelector("#booking-form-message");
-    const bookingSubmit = bookingForm.querySelector(
-      "button[type='submit']",
-    );
+    const bookingSubmit = bookingForm.querySelector("button[type='submit']");
 
     bookingForm.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -50,17 +48,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
     });
-  }
-
-  const mainHeader = document.querySelector(".main-header");
-
-  if (mainHeader) {
-    const updateHeaderState = () => {
-      mainHeader.classList.toggle("is-scrolled", window.scrollY > 12);
-    };
-
-    updateHeaderState();
-    window.addEventListener("scroll", updateHeaderState, { passive: true });
   }
 
   const longevitySection = document.querySelector(".longevity-section");
@@ -132,26 +119,63 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", syncStageHeight);
 
     // Al cambiar de clase, los textos desplegados vuelven a ocultarse
+    classSelector.querySelectorAll(".class-selector__radio").forEach((radio) =>
+      radio.addEventListener("change", () => {
+        classSide
+          .querySelectorAll(".class-more[open]")
+          .forEach((d) => d.removeAttribute("open"));
+
+        classSelector
+          .querySelectorAll(".class-stage__carousel")
+          .forEach((carousel) => {
+            const isActive = carousel.dataset.i === radio.id.split("-")[1];
+            carousel.setAttribute("aria-hidden", String(!isActive));
+            carousel.inert = !isActive;
+          });
+      }),
+    );
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
     classSelector
-      .querySelectorAll(".class-selector__radio")
-      .forEach((radio) =>
-        radio.addEventListener("change", () =>
-          classSide
-            .querySelectorAll(".class-more[open]")
-            .forEach((d) => d.removeAttribute("open")),
-        ),
-      );
+      .querySelectorAll(".class-stage__carousel")
+      .forEach((carousel) => {
+        const track = carousel.querySelector(".class-stage__track");
+        const slides = [...carousel.querySelectorAll(".class-stage__slide")];
+        let currentIndex = 0;
+
+        const setCurrentSlide = (index) => {
+          currentIndex = (index + slides.length) % slides.length;
+          slides.forEach((slide, slideIndex) => {
+            slide.setAttribute(
+              "aria-hidden",
+              String(slideIndex !== currentIndex),
+            );
+          });
+        };
+
+        carousel
+          .querySelector(".class-stage__previous")
+          .addEventListener("click", () => setCurrentSlide(currentIndex - 1));
+        carousel
+          .querySelector(".class-stage__next")
+          .addEventListener("click", () => setCurrentSlide(currentIndex + 1));
+        track.addEventListener("keydown", (event) => {
+          if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+            event.preventDefault();
+            setCurrentSlide(
+              currentIndex + (event.key === "ArrowRight" ? 1 : -1),
+            );
+          }
+        });
+        setCurrentSlide(0);
+        carousel.inert = carousel.getAttribute("aria-hidden") === "true";
+      });
   }
 
-  const navToggle = document.querySelector(".nav-toggle");
-  const mainNav = document.querySelector(".main-nav");
   const currentBenefit = document.querySelector(".benefit-current");
-
-  if (navToggle) {
-    navToggle.addEventListener("click", () => {
-      mainNav.classList.toggle("active");
-    });
-  }
 
   const reserveBtn = document.querySelector(".hero-reserve-btn");
   const subjectField = document.querySelector("#footer-subject");

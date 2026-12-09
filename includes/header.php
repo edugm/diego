@@ -46,7 +46,7 @@
         in_array($_SERVER["HTTP_HOST"], ["localhost", "127.0.0.1"], true);
     $cssHref = $isDevelopment
         ? "/assets/style.css"
-        : "/assets/style.css?v=20261106";
+        : "/assets/style.css?v=20261204-7";
     ?>
     <link rel="stylesheet" href="<?php echo htmlspecialchars($cssHref); ?>">
     <link rel="stylesheet" href="/assets/vendor/flatpickr.min.css">
@@ -55,6 +55,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <script src="/assets/navigation.js?v=20261204" defer></script>
 </head>
 
 
@@ -66,41 +67,31 @@ $baseUrl = $scheme . "://" . $_SERVER["HTTP_HOST"];
 
 $working_method_url =
     $locale === "en" ? "/en/working-method" : "/metodo-de-trabajo";
+$section_url = !empty($is_home) ? "" : $home_url;
 ?>
 
 <body>
-    <!-- <header class="main-header">
-        <div class="container">
+    <header class="main-header">
+        <div class="main-header__inner">
             <div class="logo">
                 <a href="<?php echo $home_url; ?>">
-                    <img src="/assets/images/logo-negro-texto.png" alt="Logo de la Empresa">
+                    <img src="/assets/images/logo-negro-texto.png" alt="Movent">
                 </a>
             </div>
-            <button class="nav-toggle" aria-label="Abrir menú">
-                <span class="hamburger"></span>
+            <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false"
+                aria-label="<?php echo htmlspecialchars($t["nav_open"]); ?>"
+                data-open-label="<?php echo htmlspecialchars($t["nav_open"]); ?>"
+                data-close-label="<?php echo htmlspecialchars($t["nav_close"]); ?>">
+                <span class="hamburger" aria-hidden="true"></span>
             </button>
-            <nav class="main-nav">
+            <nav id="main-nav" class="main-nav" aria-label="<?php echo htmlspecialchars($t["nav_label"]); ?>">
                 <ul>
-                    <li><a href="#clases"><?php echo $t[
-                        "nav_classes"
-                    ]; ?></a></li>
-                    <li><a href="<?php echo $working_method_url; ?>"><?php echo $t[
-    "nav_working_method"
-]; ?></a></li>
-                    <li><a href="#contacto">Contacto</a></li>
-                    <li class="lang-switch">
-                        <a class="lang-switch__btn <?php echo $locale === "es"
-                            ? "is-active"
-                            : ""; ?>" href="/" aria-label="Cambiar a español" title="Español">
-                            <span class="lang-switch__flag lang-switch__flag--es" aria-hidden="true"></span>
-                        </a>
-                        <a class="lang-switch__btn <?php echo $locale === "en"
-                            ? "is-active"
-                            : ""; ?>" href="/en/" aria-label="Switch to English" title="English">
-                            <span class="lang-switch__flag lang-switch__flag--en" aria-hidden="true"></span>
-                        </a>
-                    </li>
+                    <li><a href="<?php echo $section_url; ?>#clases"><?php echo $t["nav_classes"]; ?></a></li>
+                    <li><a href="<?php echo $section_url; ?>#valores"><?php echo $t["nav_values"]; ?></a></li>
+                    <li><a href="<?php echo $section_url; ?>#longevidad"><?php echo $t["nav_longevity"]; ?></a></li>
+                    <li><a href="<?php echo $section_url; ?>#eventos"><?php echo $t["nav_events"]; ?></a></li>
+                    <li><a href="<?php echo $section_url; ?>#contacto"><?php echo $t["nav_contact"]; ?></a></li>
                 </ul>
             </nav>
         </div>
-    </header> -->
+    </header>

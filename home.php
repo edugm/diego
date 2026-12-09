@@ -108,34 +108,27 @@ if (
     }
 }
 
+$is_home = true;
 include __DIR__ . "/includes/header.php";
 ?>
 
 <main>
-    <section id="hero" class="hero section">
-        <div class="container hero-content">
-            <!-- <p><?php echo $t["eyebrow_location"]; ?></p> -->
-            <div class="logo">
-                <a href="<?php echo $home_url; ?>">
-                    <img src="/assets/images/logo-negro-texto.png" alt="Logo de la Empresa">
-                </a>
-            </div>
-            <div>
-                <h1 class="hero-title" aria-label="<?php echo htmlspecialchars(
-                    $t["hero_title"],
-                ); ?>">
-                    <span class="hero-title" aria-live="polite">
-                        <span class="hero-title__word">Fuerza ·</span>
-                        <span class="hero-title__word">Movimiento ·</span>
-                        <span class="hero-title__word">Atención</span>
-                    </span>
-                </h1>
-            </div>
-            <div>
-                <p class="hero-strap"><?php echo $t["hero_strap"]; ?></p>
-                <p class="hero-strap"><?php echo $t["hero_strap_1"]; ?></p>
-                <p class="hero-strap"><?php echo $t["hero_strap_2"]; ?></p>
-            </div>
+    <section id="hero" class="hero hero--home section">
+        <div class="hero-content">
+            <h1 class="hero-home-title">
+                <span class="hero-home-row">
+                    <span class="hero-home-word"><?php echo $t["proposal_card_1_title"]; ?></span>
+                    <span class="hero-home-description"><?php echo $t["hero_strap"]; ?></span>
+                </span>
+                <span class="hero-home-row">
+                    <span class="hero-home-word"><?php echo $t["proposal_card_2_title"]; ?></span>
+                    <span class="hero-home-description"><?php echo $t["hero_strap_1"]; ?></span>
+                </span>
+                <span class="hero-home-row">
+                    <span class="hero-home-word"><?php echo $t["proposal_card_3_title"]; ?></span>
+                    <span class="hero-home-description"><?php echo $t["hero_strap_2"]; ?></span>
+                </span>
+            </h1>
             <div class="hero-actions">
                 <a href="#contacto" class="btn hero-reserve-btn"><?php echo $t[
                     "hero_cta_primary"
