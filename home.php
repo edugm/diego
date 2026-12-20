@@ -145,5 +145,7 @@ include __DIR__ . "/includes/header.php";
     <?php include __DIR__ . "/includes/longevity.php"; ?>
     <?php include __DIR__ . "/includes/events.php"; ?>
     <?php include __DIR__ . "/includes/contact.php"; ?>
+    <?php include __DIR__ . "/includes/blog.php"; ?>
+    <?php include __DIR__ . "/includes/newsletter-signup.php"; ?>
     <?php include __DIR__ . "/includes/footer.php"; ?>
 </main>
