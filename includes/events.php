@@ -3,46 +3,44 @@
         <h2>EVENTOS</h2>
     </div>
     <div class="container">
-        <div class="events-media">
-            <div>
-                <p class="events-intro">La salud no termina cuando acaba el entrenamiento.</p>
-                <p class="events-description">Por eso Movent también es un espacio para aprender.</p>
-                <p class="events-topics-intro">A través de talleres, encuentros y profesionales colaboradores
-                    profundizamos en cuestiones relacionadas con:</p>
-                <ul class="events-topics">
-                    <li>Manejo del estrés.</li>
-                    <li>Sueño y recuperación.</li>
-                    <li>Fuerza y longevidad.</li>
-                    <li>Salud metabólica.</li>
-                    <li>Mujer +40 y menopausia.</li>
-                    <li>Movilidad y salud articular.</li>
-                    <li>Longevidad.</li>
-                    <li>Hábitos y ritmos diarios.</li>
-                </ul>
-            </div>
+        <div class="events-layout">
+            <article class="events-feature">
+                <img src="/assets/images/events.webp" alt="Encuentro de movimiento y salud en Movent"
+                    loading="lazy" decoding="async">
+                <div class="events-copy">
+                    <p class="events-intro">La salud no termina cuando acaba el entrenamiento.</p>
+                    <p class="events-description">Por eso Movent también es un espacio para aprender.</p>
+                    <p class="events-topics-intro">A través de talleres, encuentros y profesionales colaboradores
+                        profundizamos en temas de bienestar y salud.</p>
+                </div>
+            </article>
+            <aside id="newsletter" class="events-newsletter">
+                <h3><?= htmlspecialchars($t["newsletter_title"], ENT_QUOTES, "UTF-8") ?></h3>
+                <p><?= htmlspecialchars($t["newsletter_intro"], ENT_QUOTES, "UTF-8") ?></p>
+                <form class="newsletter-form" action="/includes/newsletter-subscribe.php" method="post"
+                    data-error-message="<?= htmlspecialchars($t["newsletter_error"], ENT_QUOTES, "UTF-8") ?>">
+                    <input type="hidden" name="locale" value="<?= htmlspecialchars($locale, ENT_QUOTES, "UTF-8") ?>">
+                    <label for="events-newsletter-email"><?= htmlspecialchars($t["newsletter_email"], ENT_QUOTES, "UTF-8") ?></label>
+                    <div class="newsletter-form__row">
+                        <input id="events-newsletter-email" name="email" type="email" maxlength="254"
+                            autocomplete="email" required>
+                        <button class="btn hero-reserve-btn" type="submit" disabled>
+                            <?= htmlspecialchars($t["newsletter_submit"], ENT_QUOTES, "UTF-8") ?>
+                        </button>
+                    </div>
+                    <label class="newsletter-form__consent">
+                        <input type="checkbox" name="consent" value="yes" required>
+                        <span><?= htmlspecialchars($t["newsletter_consent"], ENT_QUOTES, "UTF-8") ?></span>
+                    </label>
+                    <p class="form-message form-message--error" role="status" aria-live="polite">
+                        <?= htmlspecialchars($t["newsletter_js_required"], ENT_QUOTES, "UTF-8") ?>
+                    </p>
+                </form>
+                <a class="btn btn--ghost events-contact-btn" href="#contacto">
+                    <?= htmlspecialchars($t["nav_contact"], ENT_QUOTES, "UTF-8") ?>
+                </a>
+            </aside>
         </div>
-        <!-- <div class="events-layout"> -->
-        <!-- <div class="events-copy">
-                <p class="events-intro">La salud no termina cuando acaba el entrenamiento.</p>
-                <p class="events-description">Por eso Movent también es un espacio para aprender.</p>
-                <p class="events-topics-intro">A través de talleres, encuentros y profesionales colaboradores
-                    profundizamos en cuestiones relacionadas con:</p>
-            </div> -->
-
-        <!-- <div class="events-media">
-                <img src="/assets/images/events.webp" alt="Encuentro de movimiento y salud en Movent" loading="lazy"
-                    decoding="async">
-                <ul class="events-topics">
-                    <li>Manejo del estrés.</li>
-                    <li>Sueño y recuperación.</li>
-                    <li>Fuerza y longevidad.</li>
-                    <li>Salud metabólica.</li>
-                    <li>Mujer +40 y menopausia.</li>
-                    <li>Movilidad y salud articular.</li>
-                    <li>Longevidad.</li>
-                    <li>Hábitos y ritmos diarios.</li>
-                </ul>
-            </div> -->
-        <!-- </div> -->
     </div>
 </section>
+<script src="/assets/newsletter-signup.js?v=20261210-2" defer></script>

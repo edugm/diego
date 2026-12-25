@@ -102,10 +102,12 @@ panel sin cambiar el límite del servidor ni reiniciarlo.
   de texto y se aplican las mismas reglas de saneamiento.
 - El acceso se limita a cinco intentos por email cada 15 minutos. La sesión se
   invalida al cerrar sesión y caduca según `session.gc_maxlifetime` de PHP.
-- La página principal muestra los cuatro artículos más recientes por fecha de
-  creación (solo el más reciente en móvil) y oculta la sección si no hay ninguno.
-  En la portada cada tarjeta muestra solo la imagen y el título, ambos enlazados
-  al artículo completo.
+- La página principal muestra los tres artículos más recientes por fecha de
+  creación en una fila y oculta la sección si no hay ninguno. En móvil se puede
+  deslizar la fila horizontalmente para ver los demás artículos; el siguiente
+  se muestra parcialmente para indicar que hay más contenido.
+  En la portada cada tarjeta muestra la imagen, el título, un extracto de hasta
+  tres líneas generado a partir del texto y un enlace al artículo completo.
   Un enlace lleva al listado completo en `/blog` o `/en/blog`, que muestra cuatro
   tarjetas por fila en escritorio y dos en móvil. Cada tarjeta enlaza al artículo
   completo en `/blog/titulo` o `/en/blog/titulo`.

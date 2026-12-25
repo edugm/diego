@@ -20,15 +20,20 @@ $translations = [
         "blog_view_all" => "Ver todos los artículos",
         "blog_empty" => "Todavía no hay artículos.",
         "newsletter_title" => "Newsletter",
-        "newsletter_intro" => "Recibe novedades, ideas y contenidos de Movent en tu correo.",
+        "newsletter_intro" =>
+            "Recibe novedades, ideas y contenidos de Movent en tu correo.",
         "newsletter_email" => "Tu correo electrónico",
-        "newsletter_consent" => "Acepto recibir la newsletter de Movent por correo electrónico.",
+        "newsletter_consent" =>
+            "Acepto recibir la newsletter de Movent por correo electrónico.",
         "newsletter_submit" => "Apuntarme",
-        "newsletter_success" => "Gracias. Hemos recibido tu solicitud de suscripción.",
+        "newsletter_success" =>
+            "Gracias. Hemos recibido tu solicitud de suscripción.",
         "newsletter_invalid_email" => "Introduce un correo electrónico válido.",
         "newsletter_consent_required" => "Debes aceptar recibir la newsletter.",
-        "newsletter_error" => "No se ha podido guardar tu suscripción. Inténtalo de nuevo.",
-        "newsletter_js_required" => "Para suscribirte, activa JavaScript y recarga la página.",
+        "newsletter_error" =>
+            "No se ha podido guardar tu suscripción. Inténtalo de nuevo.",
+        "newsletter_js_required" =>
+            "Para suscribirte, activa JavaScript y recarga la página.",
         "nav_open" => "Abrir menú",
         "nav_close" => "Cerrar menú",
         "nav_label" => "Navegación principal",
@@ -331,7 +336,7 @@ $translations = [
             "No se ha podido enviar el mensaje. Inténtalo de nuevo.",
     ],
     "en" => [
-        "site_title" => "Movent | Movement, strength and awareness",
+        "site_title" => "Movent | Movent, strength and awareness",
         "site_description" =>
             "Movent is a space to recover energy, strength and attention through movement, mobility and body awareness in Dénia.",
         "meta_description" =>
@@ -347,15 +352,21 @@ $translations = [
         "blog_view_all" => "View all articles",
         "blog_empty" => "There are no articles yet.",
         "newsletter_title" => "Newsletter",
-        "newsletter_intro" => "Get updates, ideas and content from Movent in your inbox.",
+        "newsletter_intro" =>
+            "Get updates, ideas and content from Movent in your inbox.",
         "newsletter_email" => "Your email address",
-        "newsletter_consent" => "I agree to receive the Movent newsletter by email.",
+        "newsletter_consent" =>
+            "I agree to receive the Movent newsletter by email.",
         "newsletter_submit" => "Subscribe",
-        "newsletter_success" => "Thank you. We have received your subscription request.",
+        "newsletter_success" =>
+            "Thank you. We have received your subscription request.",
         "newsletter_invalid_email" => "Please enter a valid email address.",
-        "newsletter_consent_required" => "You must agree to receive the newsletter.",
-        "newsletter_error" => "We could not save your subscription. Please try again.",
-        "newsletter_js_required" => "To subscribe, enable JavaScript and reload the page.",
+        "newsletter_consent_required" =>
+            "You must agree to receive the newsletter.",
+        "newsletter_error" =>
+            "We could not save your subscription. Please try again.",
+        "newsletter_js_required" =>
+            "To subscribe, enable JavaScript and reload the page.",
         "nav_open" => "Open menu",
         "nav_close" => "Close menu",
         "nav_label" => "Main navigation",
@@ -377,7 +388,8 @@ $translations = [
             "Movent is a space for people who feel modern life demands too much and offers too few tools to sustain it.",
         "hero_strap" => "Recover energy, clarity and balance.",
         "hero_strap_1" => "Move to learn how to use those resources.",
-        "hero_strap_2" => "Learn to listen to your body so you can respond better.",
+        "hero_strap_2" =>
+            "Learn to listen to your body so you can respond better.",
         "vital_capacity_philosophy_title" => "vital capacity",
         "vital_capacity_philosophy_title_1" => "breathing",
         "vital_capacity_philosophy_title_2" => "longevity",

@@ -2,37 +2,37 @@
      [
          "key" => "strength",
          "images" => [
-             ["img" => "1.webp", "alt" => "Mujer entrenando con kettlebell"],
-             ["img" => "111.webp", "alt" => "Mujer levantando una mancuerna"],
-             [
-                 "img" => "1111.webp",
-                 "alt" => "Alumnos entrenando con mancuernas",
-             ],
-             [
-                 "img" => "111111.webp",
-                 "alt" => "Mujer levantando una mancuerna",
-             ],
-             [
-                 "img" => "DSC05257.webp",
-                 "alt" => "Entrenamiento con kettlebell",
-             ],
-             [
-                 "img" => "DSC05260.webp",
-                 "alt" => "Clase de fuerza con kettlebell",
-             ],
-             [
-                 "img" => "DSC055733.webp",
-                 "alt" => "Entrenamiento funcional en grupo",
-             ],
-             ["img" => "DSC05606 2.webp", "alt" => "Entrenamiento funcional"],
-             [
-                 "img" => "DSC05619.webp",
-                 "alt" => "Mujer entrenando con kettlebell",
-             ],
-             [
-                 "img" => "DSC05625.webp",
-                 "alt" => "Mujer realizando un ejercicio con kettlebell",
-             ],
+             ["img" => "imagen_1092x600.webp", "alt" => "Anillas"],
+             //  ["img" => "111.webp", "alt" => "Mujer levantando una mancuerna"],
+             //  [
+             //      "img" => "1111.webp",
+             //      "alt" => "Alumnos entrenando con mancuernas",
+             //  ],
+             //  [
+             //      "img" => "111111.webp",
+             //      "alt" => "Mujer levantando una mancuerna",
+             //  ],
+             //  [
+             //      "img" => "DSC05257.webp",
+             //      "alt" => "Entrenamiento con kettlebell",
+             //  ],
+             //  [
+             //      "img" => "DSC05260.webp",
+             //      "alt" => "Clase de fuerza con kettlebell",
+             //  ],
+             //  [
+             //      "img" => "DSC055733.webp",
+             //      "alt" => "Entrenamiento funcional en grupo",
+             //  ],
+             //  ["img" => "DSC05606 2.webp", "alt" => "Entrenamiento funcional"],
+             //  [
+             //      "img" => "DSC05619.webp",
+             //      "alt" => "Mujer entrenando con kettlebell",
+             //  ],
+             //  [
+             //      "img" => "DSC05625.webp",
+             //      "alt" => "Mujer realizando un ejercicio con kettlebell",
+             //  ],
          ],
          "texts" => 2,
          "duration" => 60,
@@ -149,9 +149,8 @@
                              $c["images"]
                              as $imageIndex => $image
                          ): ?>
-                         <figure class="class-stage__slide" role="group" aria-roledescription="diapositiva"
-                             aria-label="<?php echo $imageIndex +
-                                 1; ?> de <?php echo count(
+                         <figure class="class-stage__slide" role="group" aria-roledescription="diapositiva" aria-label="<?php echo $imageIndex +
+                             1; ?> de <?php echo count(
      $c["images"],
  ); ?>" aria-hidden="<?php echo $imageIndex === 0 ? "false" : "true"; ?>">
                              <img loading="lazy" decoding="async" src="<?php echo $baseUrl; ?>/assets/images/WEB/INICIO/<?php echo $image[
@@ -165,10 +164,12 @@
                          <p><?php echo $t["class_{$c["key"]}_lead"]; ?></p>
                      </div>
                      <div class="class-stage__controls">
-                         <button class="class-stage__arrow class-stage__previous" type="button" aria-label="Imagen anterior">
+                         <button class="class-stage__arrow class-stage__previous" type="button"
+                             aria-label="Imagen anterior">
                              <span aria-hidden="true">&larr;</span>
                          </button>
-                         <button class="class-stage__arrow class-stage__next" type="button" aria-label="Imagen siguiente">
+                         <button class="class-stage__arrow class-stage__next" type="button"
+                             aria-label="Imagen siguiente">
                              <span aria-hidden="true">&rarr;</span>
                          </button>
                      </div>
@@ -201,6 +202,13 @@
                                  "class_{$c["key"]}_text_1"
                              ]; ?></p>
                              <?php if ($c["texts"] > 1): ?>
+                             <div class="class-more-mobile">
+                                 <?php for ($n = 2; $n <= $c["texts"]; $n++): ?>
+                                 <p><?php echo $t[
+                                     "class_{$c["key"]}_text_{$n}"
+                                 ]; ?></p>
+                                 <?php endfor; ?>
+                             </div>
                              <details class="class-more">
                                  <summary>
                                      <span class="class-more__open"><?php echo $t[

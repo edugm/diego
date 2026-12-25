@@ -39,7 +39,7 @@ def main():
     try:
         for number in range(5):
             title = f"Blog test {number} <unsafe>"
-            body = "<p>Texto</p>" + ("<p>" + " ".join(f"palabra{i}" for i in range(1, 25)) + "</p>" if number == 4 else "")
+            body = "<p>Texto &amp; más</p>" + ("<p>" + " ".join(f"palabra{i}" for i in range(1, 25)) + "</p>" if number == 4 else "")
             status, page, _ = test.multipart("article.php", {
                 "csrf": token, "title": title, "body": body,
             }, image if number == 4 else test.PNG)
@@ -56,10 +56,15 @@ def main():
             assert status == 200
             assert page.index(b'id="contacto"') < page.index(b'id="blog"') < page.index(b'class="main-footer"')
             section = page.split(b'id="blog"', 1)[1].split(b"</section>", 1)[0]
-            assert re.findall(rb"<h3>Blog test (\d) &lt;unsafe&gt;</h3>", section) == [b"4", b"3", b"2", b"1"]
-            assert len(re.findall(rb'class="blog-card"', section)) == 4
-            assert b"blog-card__excerpt" not in section and b"blog-card__more" not in section
-            assert b"Blog test 0" not in section
+            assert re.findall(rb"<h3>Blog test (\d) &lt;unsafe&gt;</h3>", section) == [b"4", b"3", b"2"]
+            assert len(re.findall(rb'class="blog-card"', section)) == 3
+            assert b'class="blog-list" role="region" aria-label="Blog" tabindex="0"' in section
+            assert section.count(b'class="blog-card__main"') == 3
+            assert section.count(b'class="blog-card__excerpt"') == 3
+            assert section.count(b'class="blog-card__more"') == 3
+            assert "Texto &amp; más palabra1".encode() in section
+            assert (b"Read more" if path.startswith("en/") else "Leer más".encode()) in section
+            assert b"Blog test 0" not in section and b"Blog test 1" not in section
             prefix = b"/en/blog/" if path.startswith("en/") else b"/blog/"
             assert prefix + b"blog-test-4-unsafe" in section
             assert (b'href="/en/blog"' if path.startswith("en/") else b'href="/blog"') in section
@@ -70,7 +75,7 @@ def main():
             assert b'href="' + prefix + b'blog-test-0-unsafe"' in archive
             article_path = prefix.decode().lstrip("/") + "blog-test-4-unsafe"
             status, article_page = public(article_path)
-            assert status == 200 and b"<p>Texto</p>" in article_page
+            assert status == 200 and "<p>Texto &amp; más</p>".encode() in article_page
             assert article_page.index(b'class="article-page"') < article_page.index(b'id="contacto"') < article_page.index(b'class="main-footer"')
             header = article_page.split(b"</header>", 1)[0]
             assert b'href="#contacto"' in header and b'nav-toggle' not in header

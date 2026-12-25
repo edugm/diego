@@ -76,48 +76,10 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", updateLongevity);
   }
 
-  const eventsTopics = document.querySelector(".events-topics");
-
-  if (
-    eventsTopics &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
-    const topics = [...eventsTopics.querySelectorAll("li")];
-    eventsTopics.classList.add("is-reveal");
-
-    const updateTopics = () => {
-      const limit = window.innerHeight * 0.9;
-      const listTop = eventsTopics.getBoundingClientRect().top;
-      topics.forEach((topic) => {
-        topic.classList.toggle("is-visible", listTop + topic.offsetTop < limit);
-      });
-    };
-
-    updateTopics();
-    window.addEventListener("scroll", updateTopics, { passive: true });
-    window.addEventListener("resize", updateTopics);
-  }
-
   const classSelector = document.querySelector(".class-selector");
   const classSide = document.querySelector(".class-side");
 
   if (classSelector && classSide) {
-    // La imagen mide lo que el panel derecho con los textos ocultos
-    const syncStageHeight = () => {
-      const openMore = classSide.querySelectorAll(".class-more[open]");
-      openMore.forEach((d) => d.removeAttribute("open"));
-      classSelector.style.removeProperty("--class-stage-height");
-      classSelector.style.setProperty(
-        "--class-stage-height",
-        `${classSide.getBoundingClientRect().height}px`,
-      );
-      openMore.forEach((d) => d.setAttribute("open", ""));
-    };
-
-    syncStageHeight();
-    window.addEventListener("load", syncStageHeight);
-    window.addEventListener("resize", syncStageHeight);
-
     // Al cambiar de clase, los textos desplegados vuelven a ocultarse
     classSelector.querySelectorAll(".class-selector__radio").forEach((radio) =>
       radio.addEventListener("change", () => {
