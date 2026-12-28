@@ -9,7 +9,9 @@ CREATE TABLE newsletter_users (
 CREATE TABLE newsletter_articles (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
     title VARCHAR(200) NOT NULL,
+    title_en VARCHAR(200) NULL,
     body MEDIUMTEXT NOT NULL,
+    body_en MEDIUMTEXT NULL,
     image_path VARCHAR(100) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
     thumbnail_path VARCHAR(100) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
     publication_date DATE NOT NULL,

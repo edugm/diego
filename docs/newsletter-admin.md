@@ -33,6 +33,11 @@ ni gestión de roles.
    artículos existentes quedan publicados con su fecha de creación; las nuevas
    instalaciones ya incluyen estos campos en el esquema.
 
+   En una instalación existente sin campos de traducción, importa una vez
+   [newsletter-translations.sql](../database/newsletter-translations.sql)
+   **antes** de desplegar esta versión. Añade `title_en` y `body_en` vacíos sin
+   modificar el contenido existente.
+
 3. Configura `DB_NAME`, `DB_USER` y `DB_PASSWORD`, y `DB_HOST`/`DB_PORT` o
    `DB_SOCKET`, mediante variables de entorno. Para desarrollo local también
    puedes añadirlas a `.env.local`; consulta [.env.example](../.env.example).
@@ -136,8 +141,9 @@ Si el puerto ya está en uso, usa otro puerto tanto en el comando como en la URL
   correos. La fecha se guarda sin hora y se compara con el día de MySQL.
   No se permiten fechas anteriores a hoy al crear ni anteriores a la creación
   del artículo al editar. El estado se puede cambiar manualmente al editar.
-  Las dos versiones usan actualmente el mismo contenido; solo cambia el idioma
-  de la navegación y el formulario.
+  El título y el texto en inglés son opcionales. En `/en` se muestra cada uno si
+  está relleno y, si no, su versión en castellano. La URL se genera siempre a
+  partir del título en castellano.
 
 ## Prueba de integración
 

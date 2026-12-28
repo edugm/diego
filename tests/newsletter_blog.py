@@ -104,6 +104,25 @@ def main():
         assert b"Updated old article" not in page
         status, page = public("blog/blog-test-0-unsafe")
         assert status == 200 and b"Updated old article" in page
+        translated = {
+            "csrf": token, "title": "Updated old article", "body": "<p>Texto</p>",
+            "publication_date": today, "published": "1",
+        }
+        for title_en, body_en, shown_title, shown_body in (
+            ("English title", "<p>English body</p>", b"English title", b"<p>English body</p>"),
+            ("English title", "<p><br></p>", b"English title", b"<p>Texto</p>"),
+            ("", "<p>English body</p>", b"Updated old article", b"<p>English body</p>"),
+            ("", "", b"Updated old article", b"<p>Texto</p>"),
+        ):
+            status, page, _ = test.multipart("article.php?id=" + ids[0], {
+                **translated, "title_en": title_en, "body_en": body_en,
+            })
+            assert status == 200 and "Artículo actualizado.".encode() in page
+            status, page = public("en/blog/blog-test-0-unsafe")
+            assert status == 200 and b"<h1>" + shown_title + b"</h1>" in page and shown_body in page
+            assert b"<h3>" + shown_title + b"</h3>" in public("en/blog")[1]
+            status, page = public("blog/blog-test-0-unsafe")
+            assert b"<h1>Updated old article</h1>" in page and b"<p>Texto</p>" in page
         booking = urllib.request.Request(
             test.BASE.replace("/admin/", "/") + "en/blog/blog-test-4-unsafe",
             urllib.parse.urlencode({"form": "booking", "email": "invalid"}).encode(),

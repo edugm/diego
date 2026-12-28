@@ -3,8 +3,10 @@ require_once __DIR__ . "/newsletter-db.php";
 require_once __DIR__ . "/newsletter-slugs.php";
 
 try {
+    $titleColumn = newsletterLocalizedColumn("title", $locale);
+    $bodyColumn = newsletterLocalizedColumn("body", $locale);
     $articles = newsletterDb()->query(
-        "SELECT a.id, a.title, a.body, s.slug FROM newsletter_articles a
+        "SELECT a.id, $titleColumn AS title, $bodyColumn AS body, s.slug FROM newsletter_articles a
          JOIN newsletter_article_slugs s ON s.article_id = a.id
          WHERE a.published = 1
          ORDER BY a.created_at DESC, a.id DESC LIMIT 3",

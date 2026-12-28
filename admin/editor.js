@@ -1,10 +1,11 @@
 "use strict";
 
-const textarea = document.querySelector("#body");
-const editor = document.querySelector(".editor");
-const toolbar = document.querySelector(".editor-toolbar");
+document.querySelectorAll(".editor-field").forEach((field) => {
+    const textarea = field.querySelector("textarea");
+    const editor = field.querySelector(".editor");
+    const toolbar = field.querySelector(".editor-toolbar");
+    const required = textarea.required;
 
-if (textarea && editor && toolbar) {
     editor.innerHTML = textarea.value;
     textarea.hidden = true;
     textarea.required = false;
@@ -27,10 +28,10 @@ if (textarea && editor && toolbar) {
     });
     textarea.form.addEventListener("submit", (event) => {
         textarea.value = editor.innerHTML;
-        if (!editor.textContent.replace(/\u00a0/g, " ").trim()) {
+        if (required && !editor.textContent.replace(/\u00a0/g, " ").trim()) {
             event.preventDefault();
             editor.focus();
             window.alert("El texto es obligatorio.");
         }
     });
-}
+});

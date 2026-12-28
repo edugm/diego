@@ -13,8 +13,9 @@ $locale = ($matches[1] ?? "") === "en/" ? "en" : "es";
 include __DIR__ . "/includes/locale.php";
 
 try {
+    $titleColumn = newsletterLocalizedColumn("title", $locale);
     $articles = newsletterDb()->query(
-        "SELECT a.id, a.title, s.slug FROM newsletter_articles a
+        "SELECT a.id, $titleColumn AS title, s.slug FROM newsletter_articles a
          JOIN newsletter_article_slugs s ON s.article_id = a.id
          WHERE a.published = 1
          ORDER BY a.created_at DESC, a.id DESC",
