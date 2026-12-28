@@ -14,6 +14,19 @@ $translations = [
         "nav_benefits" => "Beneficios",
         "nav_classes" => "Clases",
         "nav_values" => "Valores",
+        "values_title" => "Nuestros valores",
+        "value_1_title" => "Práctica",
+        "value_1_text" =>
+            "La capacidad y el aprendizaje se construyen con la repetición. No buscamos acumular ejercicios, sino una práctica significativa para progresar con el tiempo.",
+        "value_2_title" => "Feedback",
+        "value_2_text" =>
+            "Escuchar, observar y ajustar. La práctica semanal te permite obtener un feedback constante sobre tu proceso de cambio en tus capacidades físicas.",
+        "value_3_title" => "Capacidad vital",
+        "value_3_text" =>
+            "Aumentar tu energía para afrontar las demandas de la vida. Disponer de más vitalidad para responder, adaptarte y recuperarte.",
+        "value_4_title" => "Autonomía",
+        "value_4_text" =>
+            "Aprender a moverte y descubrir cómo entrenar de manera efectiva dentro y fuera de Movent.",
         "nav_longevity" => "Longevidad",
         "nav_events" => "Eventos",
         "nav_contact" => "Contacto",
@@ -217,9 +230,12 @@ $translations = [
             "Cada persona necesita una dosis adecuada. Cada persona conecta con su cuerpo en una experiencia compartida.",
         "events_title" => "Eventos",
         "events_intro" =>
-            "La salud no termina cuando acaba el entrenamiento. Por eso Movent también es un espacio para aprender.",
+            "La salud no termina cuando acaba el entrenamiento.",
+        "events_description" =>
+            "Por eso Movent también es un espacio para aprender.",
         "events_label" =>
-            "A través de talleres, encuentros y profesionales colaboradores profundizamos en:",
+            "A través de talleres, encuentros y profesionales colaboradores profundizamos en temas de bienestar y salud.",
+        "events_image_alt" => "Encuentro de movimiento y salud en Movent",
         "events_items" => [
             "Manejo del estrés",
             "Sueño y recuperación",
@@ -346,6 +362,19 @@ $translations = [
         "nav_benefits" => "Benefits",
         "nav_classes" => "Classes",
         "nav_values" => "Values",
+        "values_title" => "Our values",
+        "value_1_title" => "Practice",
+        "value_1_text" =>
+            "Ability and learning are built through repetition. We are not looking to accumulate exercises, but to develop a meaningful practice that helps you progress over time.",
+        "value_2_title" => "Feedback",
+        "value_2_text" =>
+            "Listen, observe and adjust. Weekly practice gives you ongoing feedback on how your physical abilities are changing.",
+        "value_3_title" => "Vital capacity",
+        "value_3_text" =>
+            "Build the energy to meet life's demands. Have more vitality to respond, adapt and recover.",
+        "value_4_title" => "Autonomy",
+        "value_4_text" =>
+            "Learn to move and discover how to train effectively, both inside and outside Movent.",
         "nav_longevity" => "Longevity",
         "nav_events" => "Events",
         "nav_contact" => "Contact",
@@ -545,9 +574,12 @@ $translations = [
             "Each person needs the right dose. Each person connects with their body in a shared experience.",
         "events_title" => "Events",
         "events_intro" =>
-            "Health does not end when training does. That is why Movent is also a place to learn.",
+            "Health does not end when training does.",
+        "events_description" =>
+            "That is why Movent is also a place to learn.",
         "events_label" =>
-            "Through workshops, gatherings and collaborating professionals, we explore:",
+            "Through workshops, gatherings and collaborating professionals, we explore topics related to wellbeing and health.",
+        "events_image_alt" => "Movement and health gathering at Movent",
         "events_items" => [
             "Stress management",
             "Sleep and recovery",

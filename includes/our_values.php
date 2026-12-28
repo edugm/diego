@@ -2,34 +2,30 @@
 $values = [
     [
         "number" => "01",
-        "title" => "Práctica",
-        "text" =>
-            "La capacidad y el aprendizaje se construyen con la repetición. No buscamos acumular ejercicios, sino una práctica significativa para progresar con el tiempo.",
+        "title" => $t["value_1_title"],
+        "text" => $t["value_1_text"],
     ],
     [
         "number" => "02",
-        "title" => "Feedback",
-        "text" =>
-            "Escuchar, observar y ajustar. La práctica semanal te permite obtener un feedback constante sobre tu proceso de cambio en tus capacidades físicas.",
+        "title" => $t["value_2_title"],
+        "text" => $t["value_2_text"],
     ],
     [
         "number" => "03",
-        "title" => "Capacidad vital",
-        "text" =>
-            "Aumentar tu energía para afrontar las demandas de la vida. Disponer de más vitalidad para responder, adaptarte y recuperarte.",
+        "title" => $t["value_3_title"],
+        "text" => $t["value_3_text"],
     ],
     [
         "number" => "04",
-        "title" => "Autonomía",
-        "text" =>
-            "Aprender a moverte y descubrir cómo entrenar de manera efectiva dentro y fuera de Movent.",
+        "title" => $t["value_4_title"],
+        "text" => $t["value_4_text"],
     ],
 ]; ?>
 
 <section id="valores" class="section our-values">
     <div class="container">
         <div class="section-heading">
-            <h2>Nuestros valores</h2>
+            <h2><?php echo htmlspecialchars($t["values_title"]); ?></h2>
         </div>
 
         <div class="values-grid">

@@ -2,17 +2,35 @@
 
     <div class="container">
         <div class="section-heading">
-            <h2>EVENTOS</h2>
+            <h2><?= htmlspecialchars(
+                $t["events_title"],
+                ENT_QUOTES,
+                "UTF-8",
+            ) ?></h2>
         </div>
         <div class="events-layout">
             <article class="events-feature">
-                <img src="/assets/images/events.webp" alt="Encuentro de movimiento y salud en Movent" loading="lazy"
-                    decoding="async">
+                <img src="/assets/images/events.webp" alt="<?= htmlspecialchars(
+                    $t["events_image_alt"],
+                    ENT_QUOTES,
+                    "UTF-8",
+                ) ?>" loading="lazy" decoding="async">
                 <div class="events-copy">
-                    <p class="events-intro">La salud no termina cuando acaba el entrenamiento.</p>
-                    <p class="events-description">Por eso Movent también es un espacio para aprender.</p>
-                    <p class="events-topics-intro">A través de talleres, encuentros y profesionales colaboradores
-                        profundizamos en temas de bienestar y salud.</p>
+                    <p class="events-intro"><?= htmlspecialchars(
+                        $t["events_intro"],
+                        ENT_QUOTES,
+                        "UTF-8",
+                    ) ?></p>
+                    <p class="events-description"><?= htmlspecialchars(
+                        $t["events_description"],
+                        ENT_QUOTES,
+                        "UTF-8",
+                    ) ?></p>
+                    <p class="events-topics-intro"><?= htmlspecialchars(
+                        $t["events_label"],
+                        ENT_QUOTES,
+                        "UTF-8",
+                    ) ?></p>
                 </div>
             </article>
             <aside id="newsletter" class="events-newsletter">
