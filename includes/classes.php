@@ -7,36 +7,6 @@
                  "directory" => "",
                  "alt" => "Hombre entrenando con anillas",
              ],
-             //  ["img" => "111.webp", "alt" => "Mujer levantando una mancuerna"],
-             //  [
-             //      "img" => "1111.webp",
-             //      "alt" => "Alumnos entrenando con mancuernas",
-             //  ],
-             //  [
-             //      "img" => "111111.webp",
-             //      "alt" => "Mujer levantando una mancuerna",
-             //  ],
-             //  [
-             //      "img" => "DSC05257.webp",
-             //      "alt" => "Entrenamiento con kettlebell",
-             //  ],
-             //  [
-             //      "img" => "DSC05260.webp",
-             //      "alt" => "Clase de fuerza con kettlebell",
-             //  ],
-             //  [
-             //      "img" => "DSC055733.webp",
-             //      "alt" => "Entrenamiento funcional en grupo",
-             //  ],
-             //  ["img" => "DSC05606 2.webp", "alt" => "Entrenamiento funcional"],
-             //  [
-             //      "img" => "DSC05619.webp",
-             //      "alt" => "Mujer entrenando con kettlebell",
-             //  ],
-             //  [
-             //      "img" => "DSC05625.webp",
-             //      "alt" => "Mujer realizando un ejercicio con kettlebell",
-             //  ],
          ],
          "texts" => 2,
          "duration" => 60,
