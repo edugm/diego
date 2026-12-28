@@ -48,6 +48,9 @@ textarea { resize: vertical; }
 .back { display: inline-block; color: #315943; margin-bottom: 1.5rem; }
 .current-image { width: min(100%, 300px); max-height: 200px; object-fit: contain; object-position: left; }
 .article-form .actions { margin-top: 1rem; }
+.editor-field, .translation { display: grid; gap: .6rem; min-width: 0; }
+.translation { border: 1px solid #e1e6df; border-radius: .4rem; margin: 1rem 0 0; padding: 1rem; }
+.translation legend { font-weight: bold; padding: 0 .35rem; }
 @media (max-width: 480px) {
     .article-row img { width: 80px; height: 65px; }
     .article-row .actions { width: 100%; }

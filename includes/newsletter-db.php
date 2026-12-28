@@ -23,6 +23,12 @@ function newsletterSetting(string $name, string $default = ""): string
     return is_string($value) ? $value : $default;
 }
 
+// SQL expression for an article column, falling back to Spanish when there is no translation.
+function newsletterLocalizedColumn(string $column, string $locale): string
+{
+    return $locale === "en" ? "COALESCE(a.{$column}_en, a.$column)" : "a.$column";
+}
+
 function newsletterDb(): PDO
 {
     static $db = null;

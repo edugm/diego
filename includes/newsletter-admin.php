@@ -98,6 +98,29 @@ function adminHeader(string $title): void
 <?php
 }
 
+function adminBodyField(string $name, string $label, string $value, bool $required): void
+{
+    ?>
+    <div class="editor-field">
+        <label for="<?= h($name) ?>"><?= h($label) ?></label>
+        <p class="hint">Puedes dar formato al texto con la barra de herramientas.</p>
+        <div class="editor-toolbar" hidden aria-label="Formato del <?= h(mb_strtolower($label, "UTF-8")) ?>">
+            <button type="button" data-command="bold" aria-label="Negrita"><strong>N</strong></button>
+            <button type="button" data-command="italic" aria-label="Cursiva"><em>C</em></button>
+            <button type="button" data-command="underline" aria-label="Subrayado"><u>S</u></button>
+            <button type="button" data-command="insertUnorderedList">Lista</button>
+            <button type="button" data-command="insertOrderedList">Lista numerada</button>
+            <button type="button" data-command="formatBlock" data-value="h2">Título</button>
+            <button type="button" data-command="formatBlock" data-value="blockquote">Cita</button>
+            <button type="button" data-command="createLink">Enlace</button>
+            <button type="button" data-command="removeFormat">Quitar formato</button>
+        </div>
+        <textarea id="<?= h($name) ?>" name="<?= h($name) ?>" rows="14" <?= $required ? "required" : "" ?>><?= h($value) ?></textarea>
+        <div class="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="<?= h($label) ?> del artículo" hidden></div>
+    </div>
+<?php
+}
+
 function adminFooter(): void
 {
     echo "</main></body></html>";

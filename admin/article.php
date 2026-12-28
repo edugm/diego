@@ -14,7 +14,7 @@ if ($rawId !== null && !$id) {
 }
 $article = null;
 if ($id) {
-    $query = $db->prepare("SELECT id, title, body, publication_date, published, DATE(created_at) AS creation_date FROM newsletter_articles WHERE id = ?");
+    $query = $db->prepare("SELECT id, title, title_en, body, body_en, publication_date, published, DATE(created_at) AS creation_date FROM newsletter_articles WHERE id = ?");
     $query->execute([$id]);
     $article = $query->fetch(PDO::FETCH_ASSOC);
     if (!$article) {
@@ -26,6 +26,8 @@ if ($id) {
 $minimumDate = $article["creation_date"] ?? $db->query("SELECT CURRENT_DATE()")->fetchColumn();
 $title = $article["title"] ?? "";
 $body = $article["body"] ?? "";
+$titleEn = $article["title_en"] ?? "";
+$bodyEn = $article["body_en"] ?? "";
 $publicationDate = $article["publication_date"] ?? $minimumDate;
 $published = (bool) ($article["published"] ?? false);
 $errors = [];
@@ -36,6 +38,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
     adminCsrf();
     $title = is_string($_POST["title"] ?? null) ? trim($_POST["title"]) : "";
+    $titleEn = is_string($_POST["title_en"] ?? null) ? trim($_POST["title_en"]) : "";
     $publicationDate = is_string($_POST["publication_date"] ?? null) ? $_POST["publication_date"] : "";
     $published = $id && ($_POST["published"] ?? null) === "1";
     if (!$id && array_key_exists("published", $_POST)) {
@@ -63,9 +66,22 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $body = "";
     } else {
         $body = newsletterPurify($rawBody);
-        $plainText = html_entity_decode(strip_tags($body), ENT_QUOTES | ENT_HTML5, "UTF-8");
-        if (trim(str_replace("\u{00A0}", " ", $plainText)) === "") {
+        if (newsletterIsBlankHtml($body)) {
             $errors[] = "El texto es obligatorio.";
+        }
+    }
+    if (mb_strlen($titleEn, "UTF-8") > 200) {
+        $errors[] = "El título en inglés no puede superar los 200 caracteres.";
+    }
+    $rawBodyEn = is_string($_POST["body_en"] ?? null) ? $_POST["body_en"] : "";
+    if (strlen($rawBodyEn) > 200000) {
+        $errors[] = "El texto en inglés no puede superar los 200 KB.";
+        $bodyEn = "";
+    } else {
+        $bodyEn = newsletterPurify($rawBodyEn);
+        // An emptied editor still submits markup such as <br>.
+        if (newsletterIsBlankHtml($bodyEn)) {
+            $bodyEn = "";
         }
     }
 
@@ -126,21 +142,22 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             if ($imageData !== null) {
                 $newPaths = newsletterStoreImages($imageData, $imageType, $thumbnailData);
             }
+            $texts = [$title, $titleEn === "" ? null : $titleEn, $body, $bodyEn === "" ? null : $bodyEn];
             if ($id && $imageData === null) {
-                $query = $db->prepare("UPDATE newsletter_articles SET title = ?, body = ?, publication_date = ?, published = ? WHERE id = ?");
-                $query->execute([$title, $body, $publicationDate, (int) $published, $id]);
+                $query = $db->prepare("UPDATE newsletter_articles SET title = ?, title_en = ?, body = ?, body_en = ?, publication_date = ?, published = ? WHERE id = ?");
+                $query->execute([...$texts, $publicationDate, (int) $published, $id]);
             } elseif ($id) {
                 $query = $db->prepare(
-                    "UPDATE newsletter_articles SET title = ?, body = ?, publication_date = ?, published = ?, image_path = ?, thumbnail_path = ? WHERE id = ?",
+                    "UPDATE newsletter_articles SET title = ?, title_en = ?, body = ?, body_en = ?, publication_date = ?, published = ?, image_path = ?, thumbnail_path = ? WHERE id = ?",
                 );
-                $query->execute([$title, $body, $publicationDate, (int) $published, $newPaths[0], $newPaths[1], $id]);
+                $query->execute([...$texts, $publicationDate, (int) $published, $newPaths[0], $newPaths[1], $id]);
                 $oldPaths = [$oldImage["image_path"], $oldImage["thumbnail_path"]];
             } else {
                 $query = $db->prepare(
-                    "INSERT INTO newsletter_articles (title, body, image_path, thumbnail_path, publication_date, published)
-                     SELECT ?, ?, ?, ?, ?, ? = CURRENT_DATE() WHERE ? >= CURRENT_DATE()",
+                    "INSERT INTO newsletter_articles (title, title_en, body, body_en, image_path, thumbnail_path, publication_date, published)
+                     SELECT ?, ?, ?, ?, ?, ?, ?, ? = CURRENT_DATE() WHERE ? >= CURRENT_DATE()",
                 );
-                $query->execute([$title, $body, $newPaths[0], $newPaths[1], $publicationDate, $publicationDate, $publicationDate]);
+                $query->execute([...$texts, $newPaths[0], $newPaths[1], $publicationDate, $publicationDate, $publicationDate]);
                 if ($query->rowCount() === 0) {
                     $db->rollBack();
                     if (!newsletterRemoveImages($newPaths)) {
@@ -203,21 +220,15 @@ adminHeader($id ? "Editar artículo" : "Nuevo artículo");
     <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" <?= $id ? "" : "required" ?>>
     <p class="hint">JPEG, PNG o WebP. Máximo 4 MB y 40 megapíxeles.</p>
 
-    <label for="body">Texto</label>
-    <p class="hint">Puedes dar formato al texto con la barra de herramientas.</p>
-    <div class="editor-toolbar" hidden aria-label="Formato del texto">
-        <button type="button" data-command="bold" aria-label="Negrita"><strong>N</strong></button>
-        <button type="button" data-command="italic" aria-label="Cursiva"><em>C</em></button>
-        <button type="button" data-command="underline" aria-label="Subrayado"><u>S</u></button>
-        <button type="button" data-command="insertUnorderedList">Lista</button>
-        <button type="button" data-command="insertOrderedList">Lista numerada</button>
-        <button type="button" data-command="formatBlock" data-value="h2">Título</button>
-        <button type="button" data-command="formatBlock" data-value="blockquote">Cita</button>
-        <button type="button" data-command="createLink">Enlace</button>
-        <button type="button" data-command="removeFormat">Quitar formato</button>
-    </div>
-    <textarea id="body" name="body" rows="14" required><?= h($body) ?></textarea>
-    <div class="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texto del artículo" hidden></div>
+    <?php adminBodyField("body", "Texto", $body, true); ?>
+
+    <fieldset class="translation">
+        <legend>Traducción al inglés (opcional)</legend>
+        <p class="hint">Lo que dejes vacío se mostrará en castellano en la versión en inglés.</p>
+        <label for="title_en">Título en inglés</label>
+        <input id="title_en" name="title_en" type="text" lang="en" maxlength="200" value="<?= h($titleEn) ?>">
+        <?php adminBodyField("body_en", "Texto en inglés", $bodyEn, false); ?>
+    </fieldset>
     <div class="actions"><button class="button" type="submit">Guardar artículo</button><a class="button secondary" href="index.php">Cancelar</a></div>
 </form>
 <?php adminFooter(); ?>
