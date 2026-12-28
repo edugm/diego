@@ -31,3 +31,6 @@ package-lock.json
 # Environment
 .env.local
 .env.*.local
+
+# Uploaded article images
+/uploads/newsletter/

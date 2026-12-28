@@ -4,6 +4,9 @@ RewriteEngine On
     Require all denied
 </FilesMatch>
 
+RewriteRule ^(en/)?blog/?$ blog.php [L,QSA]
+RewriteRule ^(en/)?blog/([a-z0-9]+(?:-[a-z0-9]+)*)/?$ article.php [L,QSA]
+
 RewriteRule ^metodo-de-trabajo/?$ working_method.php [L]
 RewriteRule ^en/working-method/?$ working_method.php [L]
 

@@ -46,7 +46,7 @@
         in_array($_SERVER["HTTP_HOST"], ["localhost", "127.0.0.1"], true);
     $cssHref = $isDevelopment
         ? "/assets/style.css"
-        : "/assets/style.css?v=20261204-7";
+        : "/assets/style.css?v=20261228-2";
     ?>
     <link rel="stylesheet" href="<?php echo htmlspecialchars($cssHref); ?>">
     <link rel="stylesheet" href="/assets/vendor/flatpickr.min.css">
@@ -78,6 +78,11 @@ $section_url = !empty($is_home) ? "" : $home_url;
                     <img src="/assets/images/logo-negro-texto.png" alt="Movent">
                 </a>
             </div>
+            <?php if (!empty($article_header)): ?>
+            <nav class="article-nav" aria-label="<?php echo htmlspecialchars($t["nav_label"]); ?>">
+                <a href="#contacto"><?php echo htmlspecialchars($t["nav_contact"]); ?></a>
+            </nav>
+            <?php else: ?>
             <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false"
                 aria-label="<?php echo htmlspecialchars($t["nav_open"]); ?>"
                 data-open-label="<?php echo htmlspecialchars($t["nav_open"]); ?>"
@@ -93,5 +98,6 @@ $section_url = !empty($is_home) ? "" : $home_url;
                     <li><a href="<?php echo $section_url; ?>#contacto"><?php echo $t["nav_contact"]; ?></a></li>
                 </ul>
             </nav>
+            <?php endif; ?>
         </div>
     </header>
