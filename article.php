@@ -17,7 +17,7 @@ include __DIR__ . "/includes/locale.php";
 try {
     $query = newsletterDb()->prepare(
         "SELECT a.id, a.title, a.body, s.slug FROM newsletter_articles a
-         JOIN newsletter_article_slugs s ON s.article_id = a.id WHERE s.slug = ?",
+         JOIN newsletter_article_slugs s ON s.article_id = a.id WHERE s.slug = ? AND a.published = 1",
     );
     $query->execute([$matches[2]]);
     $article = $query->fetch(PDO::FETCH_ASSOC);

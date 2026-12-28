@@ -104,8 +104,7 @@ a {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 30%;
+  object-fit: contain;
 }
 .class-stage__carousel::after {
   position: absolute;
@@ -911,7 +910,8 @@ main > .article-page + section {
       opacity: 0;
       stroke-dashoffset: 0;
     }
-    5%, 90% {
+    5%,
+    90% {
       opacity: 1;
     }
     100% {
@@ -949,7 +949,10 @@ main > .article-page + section {
 }
 @media (max-width: 767px) {
   .hero--home::before {
-    background-position: center, center, left center;
+    background-position:
+      center,
+      center,
+      left center;
   }
   .hero-home-main {
     width: calc(100% - 2.5rem);
@@ -2268,7 +2271,11 @@ main > .article-page + section {
 /* Foto */
 .class-stage {
   position: relative;
-  min-height: 320px;
+  width: 100%;
+  max-width: 750px;
+  min-height: 0;
+  aspect-ratio: 750 / 760;
+  align-self: start;
   border-radius: 1.5rem;
   overflow: hidden;
   box-shadow:
@@ -2416,37 +2423,6 @@ main > .article-page + section {
 .class-detail__copy p {
   margin: 0;
 }
-.class-more {
-  display: none;
-  gap: 0.75rem;
-}
-.class-more-mobile {
-  display: grid;
-  gap: 0.75rem;
-}
-.class-more summary {
-  width: fit-content;
-  color: #66817e;
-  font-size: 0.9rem;
-  cursor: pointer;
-  list-style: none;
-}
-.class-more summary::-webkit-details-marker {
-  display: none;
-}
-.class-more summary:hover {
-  text-decoration: underline;
-}
-.class-more[open] summary {
-  margin-bottom: 0.75rem;
-}
-.class-more__close,
-.class-more[open] .class-more__open {
-  display: none;
-}
-.class-more[open] .class-more__close {
-  display: inline;
-}
 .class-detail__tags {
   display: flex;
   flex-wrap: wrap;
@@ -2501,61 +2477,66 @@ main > .article-page + section {
 
 @media (min-width: 900px) {
   .class-selector {
-    grid-template-columns: minmax(0, 3fr) minmax(290px, 1fr);
-    height: 600px;
-    max-height: 600px;
+    grid-template-columns: minmax(0, 1fr) minmax(290px, 1fr);
     gap: 2rem;
   }
-  .class-selector:has(.class-more[open]) {
-    height: auto;
-    max-height: none;
-  }
-  .class-stage {
-    height: 600px;
-    min-height: 0;
-  }
   .class-side {
+    position: sticky;
+    top: 1rem;
+    align-self: start;
     min-width: 0;
-    min-height: 600px;
-    height: 100%;
-    grid-template-rows: auto minmax(0, 1fr);
-    align-content: stretch;
-    gap: 1rem;
+    gap: 0.5rem;
   }
   .class-tabs {
-    padding: 0.75rem;
+    padding: 0.5rem;
     border-radius: 1.25rem;
     background: #f3f3f5;
   }
   .class-tabs__title {
-    margin-bottom: 0.5rem;
+    margin: 0;
+    padding: 0 0.5rem;
   }
   .class-tab {
-    padding: 0.5rem 2.5rem 0.5rem 1rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 0.4rem 2.5rem 0.4rem 0.75rem;
   }
   .class-details {
-    gap: 0.75rem;
-    padding: 1rem;
-    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+  }
+  .class-detail__copy {
+    gap: 0.4rem;
+    font-size: 1rem;
+    line-height: 1.4;
   }
   .class-detail__tags {
     gap: 0.25rem 0.75rem;
-    margin-top: 0.5rem;
+    margin-top: 0.4rem;
   }
   .class-detail__tags li {
     padding: 0;
   }
 }
 
-@media (min-width: 768px) {
-  .class-more {
-    display: grid;
-  }
-  .class-more-mobile {
-    display: none;
+@media (min-width: 900px) and (max-height: 600px) {
+  .class-side {
+    position: static;
   }
 }
 
+.class-stage__carousel[data-i="0"] .class-stage__caption {
+  right: 1.25rem;
+  bottom: 1.5rem;
+  left: 50%;
+}
+.class-stage__carousel[data-i="0"] .class-stage__caption h3 {
+  font-size: clamp(1.4rem, 5vw, 3.25rem);
+}
+.class-stage__carousel:has(.class-stage__slide:only-child)
+  .class-stage__controls {
+  display: none;
+}
 @media (max-width: 599px) {
   .class-stage__caption {
     right: 1.25rem;
@@ -2827,6 +2808,7 @@ main > .article-page + section {
   display: grid;
   gap: 1.5rem;
   align-items: start;
+  margin-top: 3rem;
 }
 
 .events-feature {
@@ -2842,7 +2824,9 @@ main > .article-page + section {
 }
 
 .events-copy {
-  padding-top: 1.5rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: 1rem;
+  background: #3cc8ac;
   color: #242424;
   text-align: left;
 }
@@ -2890,9 +2874,16 @@ main > .article-page + section {
 .events-description,
 .events-topics-intro {
   margin-bottom: 1rem;
-  font-family: "Manrope", sans-serif;
-  font-size: clamp(1rem, 3vw, 1.6rem);
   max-width: 50rem;
+}
+
+.events-description,
+.events-topics-intro {
+  font-size: 1rem;
+}
+
+.events-topics-intro {
+  margin-bottom: 0;
 }
 
 .events-intro {
@@ -2912,10 +2903,6 @@ main > .article-page + section {
     position: sticky;
     top: 5.5rem;
   }
-
-  .events-copy {
-    padding-top: 1.5rem;
-  }
 }
 
 @media (min-width: 768px) {
@@ -2933,7 +2920,8 @@ main > .article-page + section {
   }
 }
 
-@supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+@supports (animation-timeline: view()) and
+  (animation-range: entry 0% entry 100%) {
   @media (prefers-reduced-motion: no-preference) {
     .values-card {
       animation: values-reveal ease-out both;
@@ -2994,7 +2982,8 @@ main > .article-page + section {
 .booking-section {
   border-radius: 1.5rem;
   margin: 3rem clamp(0.75rem, 3vw, 2rem) 0;
-  background: url("images/lucas2.webp") left center / cover no-repeat;
+  background: #d3b18a url("images/reserva-anillas-abstracta.webp") left center /
+    cover no-repeat;
 }
 .booking-section > .container {
   margin-top: 0;
@@ -3009,7 +2998,13 @@ main > .article-page + section {
   justify-content: flex-end;
 }
 @media (max-width: 767px) {
+  .booking-section {
+    background-position: center top;
+    background-size: 100% auto;
+  }
+
   .booking-card {
+    padding-top: clamp(10rem, 48vw, 23rem);
     padding-left: 0;
     padding-right: 0;
   }
@@ -3161,11 +3156,6 @@ main > .article-page + section {
   background: #fff;
   border-radius: 1.5rem;
   padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 2rem);
-}
-
-#eventos > .container {
-  margin-top: 3rem;
-  padding-top: 0;
 }
 
 #eventos {

@@ -11,7 +11,7 @@ if (!$id) {
 }
 
 try {
-    $image = newsletterImage(newsletterDb(), $id);
+    $image = newsletterImage(newsletterDb(), $id, ($_GET["thumbnail"] ?? null) === "1", true);
 } catch (PDOException | RuntimeException $error) {
     error_log("Newsletter: error al cargar imagen pública: " . $error->getMessage());
     http_response_code(503);

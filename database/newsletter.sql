@@ -10,19 +10,13 @@ CREATE TABLE newsletter_articles (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
     title VARCHAR(200) NOT NULL,
     body MEDIUMTEXT NOT NULL,
-    image_data MEDIUMBLOB NOT NULL,
-    image_type VARCHAR(32) NOT NULL,
+    image_path VARCHAR(100) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    thumbnail_path VARCHAR(100) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    publication_date DATE NOT NULL,
+    published BOOLEAN NOT NULL DEFAULT FALSE,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-CREATE TABLE newsletter_image_chunks (
-    article_id INT UNSIGNED NOT NULL,
-    chunk_index SMALLINT UNSIGNED NOT NULL,
-    data MEDIUMBLOB NOT NULL,
-    PRIMARY KEY (article_id, chunk_index),
-    FOREIGN KEY (article_id) REFERENCES newsletter_articles (id) ON DELETE CASCADE
-) ENGINE=InnoDB;
 
 CREATE TABLE newsletter_article_slugs (
     article_id INT UNSIGNED NOT NULL PRIMARY KEY,

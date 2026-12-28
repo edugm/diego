@@ -10,7 +10,7 @@ if (!$id) {
     http_response_code(400);
     exit("Imagen no válida.");
 }
-$image = newsletterImage($db, $id);
+$image = newsletterImage($db, $id, ($_GET["thumbnail"] ?? null) === "1");
 if (!$image) {
     http_response_code(404);
     exit("Imagen no encontrada.");

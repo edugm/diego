@@ -1,6 +1,7 @@
 <?php
 
 require_once dirname(__DIR__) . "/includes/newsletter-admin.php";
+require_once dirname(__DIR__) . "/includes/newsletter-images.php";
 $db = adminStart();
 adminRequireLogin();
 
@@ -39,14 +40,31 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         adminFooter();
         exit;
     }
-    $query = $db->prepare("DELETE FROM newsletter_articles WHERE id = ?");
-    $query->execute([$id]);
-    $_SESSION["message"] = $query->rowCount() ? "Artículo eliminado." : "El artículo ya no existe.";
+    $db->beginTransaction();
+    try {
+        $query = $db->prepare("SELECT image_path, thumbnail_path FROM newsletter_articles WHERE id = ? FOR UPDATE");
+        $query->execute([$id]);
+        $image = $query->fetch(PDO::FETCH_ASSOC);
+        if ($image) {
+            $query = $db->prepare("DELETE FROM newsletter_articles WHERE id = ?");
+            $query->execute([$id]);
+        }
+        $db->commit();
+    } catch (Throwable $error) {
+        if ($db->inTransaction()) {
+            $db->rollBack();
+        }
+        throw $error;
+    }
+    $_SESSION["message"] = $image ? "Artículo eliminado." : "El artículo ya no existe.";
+    if ($image && !newsletterRemoveImages([$image["image_path"], $image["thumbnail_path"]])) {
+        $_SESSION["message"] .= " No se pudieron eliminar todos los archivos de imagen; contacta con el administrador.";
+    }
     adminRedirect("index.php");
 }
 
 $articles = $db->query(
-    "SELECT id, title, created_at, updated_at FROM newsletter_articles ORDER BY updated_at DESC, id DESC",
+    "SELECT id, title, publication_date, published, updated_at FROM newsletter_articles ORDER BY updated_at DESC, id DESC",
 )->fetchAll(PDO::FETCH_ASSOC);
 $message = $_SESSION["message"] ?? "";
 unset($_SESSION["message"]);
@@ -63,9 +81,10 @@ adminHeader("Artículos");
     <div class="article-list">
     <?php foreach ($articles as $article): ?>
         <article class="card article-row">
-            <img src="image.php?id=<?= (int) $article["id"] ?>" alt="" width="120" height="90">
+            <img src="image.php?id=<?= (int) $article["id"] ?>&amp;thumbnail=1" alt="" width="120" height="90">
             <div class="article-info">
                 <h2><?= h($article["title"]) ?></h2>
+                <p><?= $article["published"] ? "Publicado" : "Borrador" ?> · Fecha de publicación: <?= h($article["publication_date"]) ?></p>
                 <p>Última modificación: <?= h($article["updated_at"]) ?></p>
             </div>
             <div class="actions">

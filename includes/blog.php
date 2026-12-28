@@ -6,6 +6,7 @@ try {
     $articles = newsletterDb()->query(
         "SELECT a.id, a.title, a.body, s.slug FROM newsletter_articles a
          JOIN newsletter_article_slugs s ON s.article_id = a.id
+         WHERE a.published = 1
          ORDER BY a.created_at DESC, a.id DESC LIMIT 3",
     )->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException | RuntimeException $error) {

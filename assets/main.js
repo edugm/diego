@@ -77,16 +77,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const classSelector = document.querySelector(".class-selector");
-  const classSide = document.querySelector(".class-side");
 
-  if (classSelector && classSide) {
-    // Al cambiar de clase, los textos desplegados vuelven a ocultarse
+  if (classSelector) {
     classSelector.querySelectorAll(".class-selector__radio").forEach((radio) =>
       radio.addEventListener("change", () => {
-        classSide
-          .querySelectorAll(".class-more[open]")
-          .forEach((d) => d.removeAttribute("open"));
-
         classSelector
           .querySelectorAll(".class-stage__carousel")
           .forEach((carousel) => {

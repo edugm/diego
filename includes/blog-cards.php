@@ -12,7 +12,7 @@
 ?>
     <article class="blog-card">
         <a class="blog-card__main" href="<?= $articleUrl ?>">
-            <img src="/newsletter-image.php?id=<?= (int) $article["id"] ?>" alt="" loading="lazy" decoding="async">
+            <img src="/newsletter-image.php?id=<?= (int) $article["id"] ?>&amp;thumbnail=1" alt="" loading="lazy" decoding="async">
             <h3><?= $title ?></h3>
         </a>
         <?php if (!empty($showArticleExcerpt)): ?>

@@ -13,8 +13,12 @@ def main():
     })
     assert status == 200 and b"Nuevo art" in page
     token = test.csrf(page)
+    status, page, _ = test.request("article.php")
+    assert status == 200
+    today = test.minimum_publication_date(page).isoformat()
     image = test.PNG + b"\0" * (1100000 - len(test.PNG))
-    fields = {"csrf": token, "title": "Prueba de límite", "body": "<p>Texto</p>"}
+    fields = {"csrf": token, "title": "Prueba de límite", "body": "<p>Texto</p>",
+              "publication_date": today}
     status, page, _ = test.multipart("article.php", fields, image)
     assert b"MySQL server has gone away" not in page
     assert status == 200 and "Artículo creado.".encode() in page, f"Save failed: {status}"

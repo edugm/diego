@@ -2,7 +2,11 @@
      [
          "key" => "strength",
          "images" => [
-             ["img" => "imagen_1092x600.webp", "alt" => "Anillas"],
+             [
+                 "img" => "strongh.webp",
+                 "directory" => "",
+                 "alt" => "Hombre entrenando con anillas",
+             ],
              //  ["img" => "111.webp", "alt" => "Mujer levantando una mancuerna"],
              //  [
              //      "img" => "1111.webp",
@@ -84,40 +88,9 @@
          "key" => "handstand",
          "images" => [
              [
-                 "img" => "11111.webp",
-                 "alt" => "Alumno practicando un movimiento de fuerza",
-             ],
-             [
-                 "img" => "18FCB0E7-9DA2-4D36-876C-8ACE0D09F29B.webp",
-                 "alt" => "Alumno practicando un ejercicio en el suelo",
-             ],
-             [
-                 "img" => "2CCF33D7-C147-4F74-8F77-3808B24F5F64.webp",
-                 "alt" => "Alumno practicando fuerza corporal",
-             ],
-             [
-                 "img" => "511FC834-A9E8-4DB4-AD8C-EE6E002A3BDA.webp",
-                 "alt" => "Practica de fuerza y control corporal",
-             ],
-             [
-                 "img" => "DSC05250 2.webp",
-                 "alt" => "Mujer levantando una mancuerna",
-             ],
-             [
-                 "img" => "DSC05264 2.webp",
-                 "alt" => "Alumno entrenando con anillas",
-             ],
-             [
-                 "img" => "DSC05451 2.webp",
-                 "alt" => "Alumnas practicando ejercicios con anillas",
-             ],
-             [
-                 "img" => "DSC05620 2.webp",
-                 "alt" => "Alumno entrenando con anillas",
-             ],
-             [
-                 "img" => "EB993017-8059-467C-BDB1-CD0100FFD5992.webp",
-                 "alt" => "Practica de fuerza y equilibrio",
+                 "img" => "handstand.webp",
+                 "directory" => "",
+                 "alt" => "Hombre haciendo el pino",
              ],
          ],
          "texts" => 3,
@@ -131,11 +104,6 @@
              <!-- <div class="separator"></div> -->
          </div>
          <div class="class-selector">
-             <?php foreach ($classes as $i => $c): ?>
-             <input type="radio" name="class" id="class-<?php echo $i; ?>" class="class-selector__radio"
-                 <?php echo $i === 0 ? "checked" : ""; ?>>
-             <?php endforeach; ?>
-
              <div class="class-stage">
                  <?php foreach ($classes as $i => $c): ?>
                  <section class="class-stage__carousel" data-i="<?php echo $i; ?>" role="group"
@@ -153,7 +121,7 @@
                              1; ?> de <?php echo count(
      $c["images"],
  ); ?>" aria-hidden="<?php echo $imageIndex === 0 ? "false" : "true"; ?>">
-                             <img loading="lazy" decoding="async" src="<?php echo $baseUrl; ?>/assets/images/WEB/INICIO/<?php echo $image[
+                             <img loading="lazy" decoding="async" src="<?php echo $baseUrl; ?>/assets/images/<?php echo $image["directory"] ?? "WEB/INICIO/"; ?><?php echo $image[
     "img"
 ]; ?>" alt="<?php echo $image["alt"]; ?>">
                          </figure>
@@ -184,6 +152,8 @@
                      ]; ?></p>
                      <?php foreach ($classes as $i => $c): ?>
                      <label for="class-<?php echo $i; ?>" class="class-tab" data-i="<?php echo $i; ?>">
+                         <input type="radio" name="class" id="class-<?php echo $i; ?>" class="class-selector__radio"
+                             <?php echo $i === 0 ? "checked" : ""; ?>>
                          <span class="class-tab__name"><?php echo $t[
                              "class_{$c["key"]}_title"
                          ]; ?></span>
@@ -201,30 +171,11 @@
                              <p><?php echo $t[
                                  "class_{$c["key"]}_text_1"
                              ]; ?></p>
-                             <?php if ($c["texts"] > 1): ?>
-                             <div class="class-more-mobile">
-                                 <?php for ($n = 2; $n <= $c["texts"]; $n++): ?>
-                                 <p><?php echo $t[
-                                     "class_{$c["key"]}_text_{$n}"
-                                 ]; ?></p>
-                                 <?php endfor; ?>
-                             </div>
-                             <details class="class-more">
-                                 <summary>
-                                     <span class="class-more__open"><?php echo $t[
-                                         "read_more"
-                                     ]; ?></span>
-                                     <span class="class-more__close"><?php echo $t[
-                                         "read_less"
-                                     ]; ?></span>
-                                 </summary>
-                                 <?php for ($n = 2; $n <= $c["texts"]; $n++): ?>
-                                 <p><?php echo $t[
-                                     "class_{$c["key"]}_text_{$n}"
-                                 ]; ?></p>
-                                 <?php endfor; ?>
-                             </details>
-                             <?php endif; ?>
+                             <?php for ($n = 2; $n <= $c["texts"]; $n++): ?>
+                             <p><?php echo $t[
+                                 "class_{$c["key"]}_text_{$n}"
+                             ]; ?></p>
+                             <?php endfor; ?>
                          </div>
                          <ul class="class-detail__tags">
                              <?php foreach (

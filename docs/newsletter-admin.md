@@ -1,24 +1,20 @@
 # Administración de la newsletter
 
 Este panel permite iniciar sesión y crear, editar y eliminar artículos con título,
-imagen y texto enriquecido. Los artículos guardados aparecen en el listado público
-de la página principal. No envía correos, no hay registro público ni gestión de roles.
+imagen, texto enriquecido, fecha de publicación y estado de publicación. Solo los
+artículos publicados aparecen en la web. No envía correos, no hay registro público
+ni gestión de roles.
 
 ## Preparación
 
 1. Instala las dependencias con `composer install` y habilita las extensiones PHP
-   `pdo_mysql`, `dom`, `mbstring` y `fileinfo`.
+   `pdo_mysql`, `dom`, `mbstring`, `fileinfo` y `gd` (con soporte JPEG, PNG y WebP).
 2. Crea una base de datos MySQL con `utf8mb4` y un usuario con permisos sobre ella.
    Importa [newsletter.sql](../database/newsletter.sql) una sola vez. Por ejemplo:
 
    ```sh
    mysql -u usuario -p nombre_de_base_de_datos < database/newsletter.sql
    ```
-
-   Si ya tenías instalada una versión anterior sin `newsletter_image_chunks`,
-   importa únicamente [newsletter-image-chunks.sql](../database/newsletter-image-chunks.sql)
-   con un usuario que pueda crear tablas. Conserva los artículos e imágenes
-   existentes; no vuelvas a importar el esquema completo.
 
    Si la instalación es anterior a las páginas de artículos, importa también
    [newsletter-article-slugs.sql](../database/newsletter-article-slugs.sql)
@@ -30,11 +26,20 @@ de la página principal. No envía correos, no hay registro público ni gestión
    [newsletter-subscribers.sql](../database/newsletter-subscribers.sql) con un
    usuario que pueda crear tablas.
 
+   En una instalación existente sin fecha ni estado de publicación, haz una
+   copia de seguridad e importa una vez
+   [newsletter-publication.sql](../database/newsletter-publication.sql), con la
+   web y el panel en mantenimiento y antes de desplegar esta versión. Los
+   artículos existentes quedan publicados con su fecha de creación; las nuevas
+   instalaciones ya incluyen estos campos en el esquema.
+
 3. Configura `DB_NAME`, `DB_USER` y `DB_PASSWORD`, y `DB_HOST`/`DB_PORT` o
    `DB_SOCKET`, mediante variables de entorno. Para desarrollo local también
    puedes añadirlas a `.env.local`; consulta [.env.example](../.env.example).
    No subas contraseñas al repositorio.
-4. Crea cada usuario desde una terminal de confianza:
+4. En una instalación existente, sigue las instrucciones de migración de
+   imágenes de abajo antes de activar esta versión.
+5. Crea cada usuario desde una terminal de confianza:
 
    ```sh
    php scripts/newsletter-create-user.php admin@example.com
@@ -45,23 +50,37 @@ de la página principal. No envía correos, no hay registro público ni gestión
    contraseña en el panel; para recuperar el acceso, crea otro usuario mediante
    este comando o actualiza el hash con `password_hash` desde un entorno seguro.
 
-5. Abre `/admin/login.php`. En producción, sirve todo el panel exclusivamente
+6. Abre `/admin/login.php`. En producción, sirve todo el panel exclusivamente
    por HTTPS. Si HTTPS termina en un proxy, configura `NEWSLETTER_HTTPS=1` para
    que la cookie de sesión sea segura.
 
-En App Engine, configura la conexión a Cloud SQL y sus credenciales en el entorno
-del servicio. Para una conexión Unix, usa `DB_SOCKET=/cloudsql/PROYECTO:REGION:INSTANCIA`
-y configura el acceso del servicio a la instancia. Las sesiones y las imágenes
-se guardan en MySQL, no en el disco efímero. Mantén las credenciales fuera de
-`app.yaml` y usa el mecanismo de secretos del despliegue. El `app.yaml` actual
-no configura un controlador frontal para el panel: antes de desplegarlo en el
-entorno estándar PHP 8 de App Engine hay que configurar el enrutamiento y la
-entrega de sus archivos CSS y JavaScript. Esta integración de despliegue no
-está incluida en el panel.
+Las imágenes se guardan en `uploads/newsletter/`, una carpeta persistente
+excluida de Git. PHP necesita permisos de lectura, escritura y borrado en ella
+y permiso para crearla si aún no existe. No la sobrescribas en los despliegues.
+Incluye tanto esta carpeta como MySQL en las copias de seguridad. Las sesiones
+siguen guardándose en MySQL. Este almacenamiento no es apto para el disco
+efímero de App Engine sin un volumen persistente compartido.
+
+## Migración de imágenes existentes
+
+1. Haz una copia de seguridad de MySQL y de `uploads/newsletter/`, si existe.
+2. Pon la web y el panel en mantenimiento y detén cualquier proceso que escriba
+   artículos. Mantén el mantenimiento hasta terminar la migración y el despliegue.
+3. Configura la conexión a la base existente y comprueba que PHP CLI tiene GD y
+   que puede escribir en `uploads/newsletter/`. El usuario de MySQL necesita
+   permisos `ALTER` y `DROP`, además de los permisos habituales.
+4. Ejecuta `php scripts/newsletter-migrate-images.php`. El script copia y verifica
+   los originales, genera las miniaturas y guarda ambas rutas. Solo después de
+   verificar todos los archivos elimina las columnas binarias y la tabla de
+   fragmentos. Si falla, corrige el error y vuelve a ejecutarlo; las imágenes
+   originales se conservan en la base hasta superar la verificación.
+5. Comprueba los artículos y despliega esta versión antes de quitar el mantenimiento.
+   Para volver a la versión anterior después de la migración, restaura la copia
+   de seguridad de la base y los archivos correspondientes.
 
 ## Entorno de prueba local
 
-En esta máquina se ha configurado la base `movent_newsletter_pruebas` en el
+En esta máquina se ha configurado la base `movent_studio` en el
 MySQL de XAMPP, con un usuario de base de datos dedicado y un administrador de
 prueba. La configuración de conexión está en `.env.local`, que no se versiona.
 Estos datos son exclusivamente para desarrollo y no deben usarse en producción.
@@ -77,10 +96,6 @@ Accede a `http://127.0.0.1:18087/admin/login.php`. El servidor de desarrollo sol
 escucha en el equipo local; ciérralo con `Ctrl+C` cuando ya no lo necesites.
 Si el puerto ya está en uso, usa otro puerto tanto en el comando como en la URL.
 
-El MySQL compartido de esta máquina tiene actualmente `max_allowed_packet` de
-1 MB. Las imágenes nuevas se almacenan en fragmentos para admitir los 4 MB del
-panel sin cambiar el límite del servidor ni reiniciarlo.
-
 ## Límites y funcionamiento
 
 - La portada permite suscribirse por AJAX, tras aceptar recibir la newsletter.
@@ -93,8 +108,11 @@ panel sin cambiar el límite del servidor ni reiniciarlo.
   Se aceptan JPEG, PNG y WebP de hasta 4 MB y 40 megapíxeles. El servidor PHP
   debe permitir `upload_max_filesize=4M` y `post_max_size=5M`; se incluye una
   configuración en el directorio del panel para servidores que admitan `.user.ini`.
-  La configuración efectiva del servidor puede prevalecer sobre ella. El panel
-  ajusta los fragmentos de imagen al `max_allowed_packet` de la conexión MySQL.
+  La configuración efectiva del servidor puede prevalecer sobre ella.
+  Al guardar una imagen se crea una miniatura JPEG de 433 × 244 píxeles, con
+  recorte centrado y fondo blanco para las transparencias. Se usa en los listados
+  públicos y del panel; la página del artículo conserva la imagen original.
+  Al reemplazar una imagen o borrar un artículo se eliminan los archivos anteriores.
 - El texto se guarda como HTML saneado, con párrafos, títulos, listas, citas,
   negrita, cursiva, subrayado y enlaces HTTP, HTTPS o mailto. Se descartan
   scripts, estilos, imágenes incrustadas y otros elementos no permitidos.
@@ -112,9 +130,14 @@ panel sin cambiar el límite del servidor ni reiniciarlo.
   tarjetas por fila en escritorio y dos en móvil. Cada tarjeta enlaza al artículo
   completo en `/blog/titulo` o `/en/blog/titulo`.
   La URL se asigna al crear el artículo y no cambia al editar su título; los
-  títulos repetidos reciben un sufijo numérico. No hay borradores: el texto y las
-  imágenes son públicos en cuanto se guardan. Las dos versiones usan actualmente
-  el mismo contenido; solo cambia el idioma de la navegación y el formulario.
+  títulos repetidos reciben un sufijo numérico. Al crear un artículo con fecha
+  de hoy se publica inmediatamente; con fecha futura queda sin publicar.
+  Todavía no existe publicación automática para las fechas futuras ni envío de
+  correos. La fecha se guarda sin hora y se compara con el día de MySQL.
+  No se permiten fechas anteriores a hoy al crear ni anteriores a la creación
+  del artículo al editar. El estado se puede cambiar manualmente al editar.
+  Las dos versiones usan actualmente el mismo contenido; solo cambia el idioma
+  de la navegación y el formulario.
 
 ## Prueba de integración
 
@@ -133,3 +156,10 @@ también las variables `DB_*` hacia esa misma base y ejecuta
 `python tests/newsletter_subscribe.py`.
 Para comprobar la interacción AJAX y los mensajes de éxito y error, ejecuta
 `node tests/newsletter_signup_ui.js`.
+Para comprobar la generación y el recorte de miniaturas, ejecuta
+`php tests/newsletter_thumbnails.php` con GD habilitado.
+Para probar la migración, usa una **base desechable vacía** cuyo nombre contenga
+`test` o `prueba`, con el esquema actual y permisos de `ALTER`, `CREATE` y
+`DROP`. Configura `DB_*` y `NEWSLETTER_MIGRATION_TEST=1` y ejecuta
+`php tests/newsletter_migrate_images.php`. Esta prueba modifica
+el esquema y crea y elimina artículos.
