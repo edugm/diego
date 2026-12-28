@@ -3224,6 +3224,20 @@ body.menu-open {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
+.main-header .header-language {
+  position: absolute;
+  top: 50%;
+  right: clamp(1rem, 3vw, 3rem);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-size: 0.875rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
 @media (max-width: 767px) {
   .main-header__inner {
     flex-wrap: wrap;
@@ -3237,6 +3251,7 @@ body.menu-open {
   }
   .main-header.has-navigation .nav-toggle {
     display: inline-flex;
+    margin-right: 4.75rem;
   }
   .main-header.has-navigation .main-nav {
     display: none;

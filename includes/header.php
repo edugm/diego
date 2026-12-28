@@ -99,5 +99,16 @@ $section_url = !empty($is_home) ? "" : $home_url;
                 </ul>
             </nav>
             <?php endif; ?>
+            <a class="header-language" href="<?php echo htmlspecialchars(
+                $lang_switch_url,
+                ENT_QUOTES,
+                "UTF-8",
+            ); ?>" hreflang="<?php echo $locale === "en" ? "es" : "en"; ?>">
+                <?php echo htmlspecialchars(
+                    $t["nav_lang"],
+                    ENT_QUOTES,
+                    "UTF-8",
+                ); ?>
+            </a>
         </div>
     </header>
