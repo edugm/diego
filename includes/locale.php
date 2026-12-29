@@ -345,11 +345,13 @@ $translations = [
         "booking_name" => "Tu nombre",
         "booking_email" => "Tu email",
         "booking_submit" => "Enviar",
+        "booking_sending" => "Enviando...",
         "booking_ok" =>
             "Gracias. Hemos recibido tu solicitud y te responderemos pronto.",
         "booking_err_email" => "Introduce un email válido.",
         "booking_err_send" =>
             "No se ha podido enviar el mensaje. Inténtalo de nuevo.",
+        "booking_err_save" => "No se ha podido guardar la solicitud.",
     ],
     "en" => [
         "site_title" => "Movent | Movent, strength and awareness",
@@ -690,11 +692,13 @@ $translations = [
         "booking_name" => "Your name",
         "booking_email" => "Your email",
         "booking_submit" => "Send",
+        "booking_sending" => "Sending...",
         "booking_ok" =>
             "Thank you. We have received your request and will reply soon.",
         "booking_err_email" => "Please enter a valid email.",
         "booking_err_send" =>
             "The message could not be sent. Please try again.",
+        "booking_err_save" => "The request could not be saved.",
     ],
 ];
 

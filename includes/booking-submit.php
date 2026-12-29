@@ -13,7 +13,6 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 
 $locale = is_string($_POST["locale"] ?? null) ? $_POST["locale"] : "es";
 require_once __DIR__ . "/locale.php";
-require_once __DIR__ . "/phpmailer.php";
 require_once __DIR__ . "/booking-handler.php";
 
 if (($_POST["form"] ?? "") !== "booking") {

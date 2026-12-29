@@ -1,0 +1,10 @@
+CREATE TABLE contact_requests (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(254) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,
+    class_name VARCHAR(100) NULL,
+    level VARCHAR(100) NULL,
+    preferred_day DATE NULL,
+    time_slot VARCHAR(100) NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

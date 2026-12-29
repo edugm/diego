@@ -1,9 +1,9 @@
 # Administración de la newsletter
 
-Este panel permite iniciar sesión y crear, editar y eliminar artículos con título,
+Este panel permite consultar solicitudes de contacto y crear, editar y eliminar artículos con título,
 imagen, texto enriquecido, fecha de publicación y estado de publicación. Solo los
-artículos publicados aparecen en la web. No envía correos, no hay registro público
-ni gestión de roles.
+artículos publicados aparecen en la web. No envía campañas de newsletter, no hay
+registro público ni gestión de roles.
 
 ## Preparación
 
@@ -25,6 +25,10 @@ ni gestión de roles.
    Si la instalación es anterior al formulario de suscripción, importa una vez
    [newsletter-subscribers.sql](../database/newsletter-subscribers.sql) con un
    usuario que pueda crear tablas.
+
+   Si la instalación es anterior al registro de contactos, importa una vez
+   [contact-requests.sql](../database/contact-requests.sql) **antes** de
+   desplegar esta versión para poder guardar las solicitudes de contacto.
 
    En una instalación existente sin fecha ni estado de publicación, haz una
    copia de seguridad e importa una vez
@@ -103,6 +107,15 @@ Si el puerto ya está en uso, usa otro puerto tanto en el comando como en la URL
 
 ## Límites y funcionamiento
 
+- La sección **Contactos** del panel muestra cada solicitud del formulario,
+  con nombre, email, clase, nivel, fecha, franja y momento de recepción. Se guarda
+  independientemente del envío a Brevo. Con JavaScript ambas peticiones se
+  realizan en paralelo y se espera a que terminen antes de mostrar el resultado
+  del email. Si falla el guardado, se registra el error sin afectar al envío ni
+  al resultado mostrado. Si falla el envío, la solicitud puede quedar guardada y
+  un nuevo intento puede crear otra entrada. También se guardan las
+  solicitudes realizadas en modo sandbox, aunque Brevo no envíe ningún correo.
+  Revisa la información de privacidad y los plazos de conservación aplicables.
 - La portada permite suscribirse por AJAX, tras aceptar recibir la newsletter.
   La tabla `newsletter_subscribers` guarda el email, el idioma y la fecha de
   suscripción; los correos repetidos no crean registros adicionales. Todavía
@@ -160,6 +173,15 @@ la base desechable vacía y el mismo entorno configurado.
 Para comprobar el alta, duplicados y validación de suscripciones, configura
 también las variables `DB_*` hacia esa misma base y ejecuta
 `python tests/newsletter_subscribe.py`.
+Para comprobar el registro de contactos y su independencia de Brevo, usa una
+base MySQL desechable vacía cuyo nombre contenga `test` o `prueba`, configura
+sus variables `DB_*` y `CONTACT_TEST_DB=1`, y ejecuta `php -n` con la extensión
+`pdo_mysql` habilitada seguido de `tests/brevo_booking.php`. La prueba crea y
+elimina la tabla de contactos de esa base; no la ejecutes en producción.
+Para comprobar el acceso al listado y los campos mostrados, importa el esquema
+completo en otra base desechable vacía, configura sus variables `DB_*` y ejecuta
+`python tests/contact_admin.py`. La prueba inicia un servidor local, crea un
+usuario y una solicitud de prueba, y no envía correos.
 Para comprobar la interacción AJAX y los mensajes de éxito y error, ejecuta
 `node tests/newsletter_signup_ui.js`.
 Para comprobar la generación y el recorte de miniaturas, ejecuta

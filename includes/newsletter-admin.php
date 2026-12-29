@@ -88,6 +88,10 @@ function adminHeader(string $title): void
 <header class="topbar">
     <a class="brand" href="index.php">MOVENT <span>Administración</span></a>
     <?php if (!empty($_SESSION["user_id"])): ?>
+        <nav class="admin-nav" aria-label="Administración">
+            <a href="index.php">Artículos</a>
+            <a href="contacts.php">Contactos</a>
+        </nav>
         <form action="logout.php" method="post">
             <input type="hidden" name="csrf" value="<?= h($_SESSION["csrf"]) ?>">
             <button class="link-button" type="submit">Cerrar sesión</button>

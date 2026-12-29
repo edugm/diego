@@ -32,6 +32,7 @@ if (
         $t,
         $days,
     );
+    saveBookingSubmission($_POST, $translations, $t, $days);
     $bookingStatus = $result["status"];
     $bookingMessage = $result["message"];
 }
@@ -55,6 +56,10 @@ if (
                     </div>
                     <form class="booking-form" method="post" action="#contacto"
                         data-endpoint="/includes/booking-submit.php"
+                        data-save-endpoint="/includes/booking-save.php"
+                        data-loading-message="<?php echo bookingH(
+                            $t["booking_sending"],
+                        ); ?>"
                         data-error-message="<?php echo bookingH(
                             $t["booking_err_send"],
                         ); ?>">
