@@ -46,7 +46,7 @@
         in_array($_SERVER["HTTP_HOST"], ["localhost", "127.0.0.1"], true);
     $cssHref = $isDevelopment
         ? "/assets/style.css"
-        : "/assets/style.css?v=20261228-2";
+        : "/assets/style.css?v=20261229-4";
     ?>
     <link rel="stylesheet" href="<?php echo htmlspecialchars($cssHref); ?>">
     <link rel="stylesheet" href="/assets/vendor/flatpickr.min.css">
@@ -55,7 +55,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
-    <script src="/assets/navigation.js?v=20261204" defer></script>
+    <script src="/assets/navigation.js?v=20261229-1" defer></script>
 </head>
 
 
@@ -67,7 +67,6 @@ $baseUrl = $scheme . "://" . $_SERVER["HTTP_HOST"];
 
 $working_method_url =
     $locale === "en" ? "/en/working-method" : "/metodo-de-trabajo";
-$section_url = !empty($is_home) ? "" : $home_url;
 ?>
 
 <body>
@@ -78,27 +77,11 @@ $section_url = !empty($is_home) ? "" : $home_url;
                     <img src="/assets/images/logo-negro-texto.png" alt="Movent">
                 </a>
             </div>
-            <?php if (!empty($article_header)): ?>
-            <nav class="article-nav" aria-label="<?php echo htmlspecialchars($t["nav_label"]); ?>">
-                <a href="#contacto"><?php echo htmlspecialchars($t["nav_contact"]); ?></a>
-            </nav>
-            <?php else: ?>
-            <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false"
-                aria-label="<?php echo htmlspecialchars($t["nav_open"]); ?>"
-                data-open-label="<?php echo htmlspecialchars($t["nav_open"]); ?>"
-                data-close-label="<?php echo htmlspecialchars($t["nav_close"]); ?>">
-                <span class="hamburger" aria-hidden="true"></span>
-            </button>
-            <nav id="main-nav" class="main-nav" aria-label="<?php echo htmlspecialchars($t["nav_label"]); ?>">
-                <ul>
-                    <li><a href="<?php echo $section_url; ?>#clases"><?php echo $t["nav_classes"]; ?></a></li>
-                    <li><a href="<?php echo $section_url; ?>#valores"><?php echo $t["nav_values"]; ?></a></li>
-                    <li><a href="<?php echo $section_url; ?>#longevidad"><?php echo $t["nav_longevity"]; ?></a></li>
-                    <li><a href="<?php echo $section_url; ?>#eventos"><?php echo $t["nav_events"]; ?></a></li>
-                    <li><a href="<?php echo $section_url; ?>#contacto"><?php echo $t["nav_contact"]; ?></a></li>
-                </ul>
-            </nav>
-            <?php endif; ?>
+            <a class="header-reserve" href="#contacto"><?php echo htmlspecialchars(
+                $t["hero_cta_primary"],
+                ENT_QUOTES,
+                "UTF-8",
+            ); ?></a>
             <a class="header-language" href="<?php echo htmlspecialchars(
                 $lang_switch_url,
                 ENT_QUOTES,

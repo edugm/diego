@@ -28,7 +28,6 @@ try {
 
 $canonical_url = "https://www.movent.com" . ($locale === "en" ? "/en/blog" : "/blog");
 $t["site_title"] = "Blog | Movent";
-$article_header = true;
 include __DIR__ . "/includes/header.php";
 ?>
 <main>

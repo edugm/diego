@@ -1,6 +1,7 @@
  <?php $classes = [
      [
          "key" => "strength",
+         "booking_value" => "fuerza",
          "images" => [
              [
                  "img" => "strongh.webp",
@@ -13,6 +14,7 @@
      ],
      [
          "key" => "move",
+         "booking_value" => "movilidad",
          "images" => [
              [
                  "img" => "11.webp",
@@ -56,6 +58,7 @@
      ],
      [
          "key" => "handstand",
+         "booking_value" => "handstand",
          "images" => [
              [
                  "img" => "handstand.webp",
@@ -123,6 +126,7 @@
                      <?php foreach ($classes as $i => $c): ?>
                      <label for="class-<?php echo $i; ?>" class="class-tab" data-i="<?php echo $i; ?>">
                          <input type="radio" name="class" id="class-<?php echo $i; ?>" class="class-selector__radio"
+                             value="<?php echo htmlspecialchars($c["booking_value"], ENT_QUOTES, "UTF-8"); ?>"
                              <?php echo $i === 0 ? "checked" : ""; ?>>
                          <span class="class-tab__name"><?php echo $t[
                              "class_{$c["key"]}_title"

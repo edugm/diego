@@ -79,6 +79,25 @@ document.addEventListener("DOMContentLoaded", () => {
   const classSelector = document.querySelector(".class-selector");
 
   if (classSelector) {
+    const classReserveLink = classSelector.querySelector(
+      ".class-details a[href='#contacto']",
+    );
+
+    if (classReserveLink && bookingForm) {
+      classReserveLink.addEventListener("click", () => {
+        const selectedClass = classSelector.querySelector(
+          ".class-selector__radio:checked",
+        );
+        const bookingClass = [
+          ...bookingForm.querySelectorAll("input[name='class']"),
+        ].find((radio) => radio.value === selectedClass?.value);
+
+        if (bookingClass) {
+          bookingClass.checked = true;
+        }
+      });
+    }
+
     classSelector.querySelectorAll(".class-selector__radio").forEach((radio) =>
       radio.addEventListener("change", () => {
         classSelector

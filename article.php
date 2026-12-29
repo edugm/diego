@@ -41,7 +41,6 @@ if ($description !== "") {
     $t["site_description"] = mb_substr($description, 0, 160, "UTF-8");
     $t["meta_description"] = $t["site_description"];
 }
-$article_header = true;
 include __DIR__ . "/includes/header.php";
 ?>
 <main>

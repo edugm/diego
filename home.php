@@ -150,10 +150,10 @@ include __DIR__ . "/includes/header.php";
     </section>
 
     <?php include __DIR__ . "/includes/classes.php"; ?>
+    <?php include __DIR__ . "/includes/contact.php"; ?>
     <?php include __DIR__ . "/includes/our_values.php"; ?>
     <?php include __DIR__ . "/includes/longevity.php"; ?>
     <?php include __DIR__ . "/includes/events.php"; ?>
-    <?php include __DIR__ . "/includes/contact.php"; ?>
     <?php include __DIR__ . "/includes/blog.php"; ?>
     <?php include __DIR__ . "/includes/footer.php"; ?>
 </main>

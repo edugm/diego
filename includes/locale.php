@@ -69,7 +69,7 @@ $translations = [
         "hero_strap" => "Entrena para tener más recursos.",
         "hero_strap_1" => "Muévete para saber utilizarlos.",
         "hero_strap_2" => "Aprende a sentir tu cuerpo para responder mejor.",
-        "hero_cta_primary" => "Reservar primera sesión",
+        "hero_cta_primary" => "Reservar clase de prueba",
         "hero_cta_secondary" => "Ver clases",
         "highlight_one_title" => "Fuerza útil",
         "highlight_one_text" =>
@@ -284,7 +284,7 @@ $translations = [
         "cta_title" => "Volver a lo esencial.",
         "cta_text" =>
             "Una forma de vivir con más claridad en un mundo lleno de ruido y más coherencia con tu biología.",
-        "cta_button" => "Reservar primera sesión",
+        "cta_button" => "Reservar clase de prueba",
         "about_title" => "Quiénes Somos",
         "about_intro" =>
             "Somos una empresa dedicada a la excelencia, con más de 10 años de experiencia en el sector.",
@@ -295,7 +295,7 @@ $translations = [
         "footer_place" => "Dénia",
         "footer_reservas" => "Reservas",
         "lang_switch_href" => "/en/",
-        "booking_title" => "Reserva tu clase",
+        "booking_title" => "Reservar clase de prueba",
         "booking_side_text" =>
             "Texto de ejemplo. Cuéntanos qué te gustaría trabajar y te proponemos la mejor opción para empezar.",
         "booking_class" => "Clase",
@@ -422,7 +422,7 @@ $translations = [
         "vital_capacity_philosophy_title" => "vital capacity",
         "vital_capacity_philosophy_title_1" => "breathing",
         "vital_capacity_philosophy_title_2" => "longevity",
-        "hero_cta_primary" => "Book first session",
+        "hero_cta_primary" => "Book a trial class",
         "hero_cta_secondary" => "See classes",
         "highlight_one_title" => "Useful strength",
         "highlight_one_text" =>
@@ -628,7 +628,7 @@ $translations = [
         "cta_title" => "Return to the essential.",
         "cta_text" =>
             "A way of living with more clarity in a noisy world and more coherence with your biology.",
-        "cta_button" => "Book first session",
+        "cta_button" => "Book a trial class",
         "about_title" => "About",
         "about_intro" =>
             "We are a company dedicated to excellence, with over 10 years of experience in the sector.",
@@ -639,7 +639,7 @@ $translations = [
         "footer_place" => "Dénia",
         "footer_reservas" => "Bookings",
         "lang_switch_href" => "/",
-        "booking_title" => "Book your class",
+        "booking_title" => "Book a trial class",
         "booking_side_text" =>
             "Sample text. Tell us what you would like to work on and we will suggest the best way to start.",
         "booking_class" => "Class",

@@ -61,17 +61,18 @@
                         ENT_QUOTES,
                         "UTF-8",
                     ) ?></label>
-                    <label class="newsletter-form__consent">
-                        <input type="checkbox" name="consent" value="yes" required>
-                        <span><?= htmlspecialchars(
-                            $t["newsletter_consent"],
-                            ENT_QUOTES,
-                            "UTF-8",
-                        ) ?></span>
-                    </label>
                     <div class="newsletter-form__row">
                         <input id="events-newsletter-email" name="email" type="email" maxlength="254"
                             autocomplete="email" required>
+
+                        <label class="newsletter-form__consent">
+                            <input type="checkbox" name="consent" value="yes" required>
+                            <span><?= htmlspecialchars(
+                                $t["newsletter_consent"],
+                                ENT_QUOTES,
+                                "UTF-8",
+                            ) ?></span>
+                        </label>
 
                         <button class="btn hero-reserve-btn" type="submit" disabled>
                             <?= htmlspecialchars(
@@ -89,13 +90,6 @@
                         ) ?>
                     </p>
                 </form>
-                <a class="btn btn--ghost events-contact-btn" href="#contacto">
-                    <?= htmlspecialchars(
-                        $t["nav_contact"],
-                        ENT_QUOTES,
-                        "UTF-8",
-                    ) ?>
-                </a>
             </aside>
         </div>
     </div>
