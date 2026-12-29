@@ -1,5 +1,8 @@
 <?php
 
+require_once __DIR__ . "/brevo.php";
+require_once __DIR__ . "/newsletter-db.php";
+
 function bookingOpenDays(): array
 {
     date_default_timezone_set("Europe/Madrid");
@@ -26,12 +29,8 @@ function bookingDayLabel(array $texts, DateTimeImmutable $date): array
     ];
 }
 
-function processBookingSubmission(
-    array $post,
-    array $translations,
-    array $messages,
-    array $days,
-): array {
+function bookingValidationResult(array $post, array $messages): ?array
+{
     $email = is_string($post["email"] ?? null)
         ? trim($post["email"])
         : "";
@@ -40,14 +39,18 @@ function processBookingSubmission(
         return ["status" => "success", "message" => $messages["booking_ok"]];
     }
 
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    if (strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         return [
             "status" => "error",
             "message" => $messages["booking_err_email"],
             "http_status" => 422,
         ];
     }
+    return null;
+}
 
+function bookingSubmissionData(array $post, array $translations, array $days): array
+{
     $spanish = $translations["es"];
     $day = is_string($post["day"] ?? null) ? $post["day"] : "";
     $dayText = "";
@@ -61,15 +64,75 @@ function processBookingSubmission(
     $slot = is_string($post["slot"] ?? null) ? $post["slot"] : "";
     $name = is_string($post["name"] ?? null) ? $post["name"] : "";
 
-    $sent = sendBookingEmail([
-        "class" => $spanish["booking_classes"][$class] ?? "-",
-        "level" => $spanish["booking_levels"][$level] ?? "-",
-        "day" => $dayText ?: "-",
+    return [
+        "class" => $spanish["booking_classes"][$class] ?? null,
+        "level" => $spanish["booking_levels"][$level] ?? null,
+        "day" => $dayText ?: null,
+        "preferred_day" => isset($days[$day]) ? $day : null,
         "slot" => isset($spanish["booking_slots"][$slot])
             ? implode(" ", $spanish["booking_slots"][$slot])
-            : "-",
-        "name" => mb_substr(trim(strip_tags($name)), 0, 100) ?: "-",
-        "email" => $email,
+            : null,
+        "name" => mb_substr(trim(strip_tags($name)), 0, 100),
+        "email" => trim($post["email"]),
+    ];
+}
+
+function saveBookingSubmission(
+    array $post,
+    array $translations,
+    array $messages,
+    array $days,
+): array {
+    $validation = bookingValidationResult($post, $messages);
+    if ($validation !== null) {
+        return $validation;
+    }
+
+    $data = bookingSubmissionData($post, $translations, $days);
+
+    try {
+        $query = newsletterDb()->prepare(
+            "INSERT INTO contact_requests (name, email, class_name, level, preferred_day, time_slot)
+             VALUES (?, ?, ?, ?, ?, ?)",
+        );
+        $query->execute([
+            $data["name"],
+            $data["email"],
+            $data["class"],
+            $data["level"],
+            $data["preferred_day"],
+            $data["slot"],
+        ]);
+    } catch (PDOException | RuntimeException $error) {
+        error_log("Contact: no se ha podido guardar la solicitud: " . $error->getMessage());
+        return [
+            "status" => "error",
+            "message" => $messages["booking_err_save"],
+            "http_status" => 503,
+        ];
+    }
+    return ["status" => "success", "message" => $messages["booking_ok"]];
+}
+
+function processBookingSubmission(
+    array $post,
+    array $translations,
+    array $messages,
+    array $days,
+): array {
+    $validation = bookingValidationResult($post, $messages);
+    if ($validation !== null) {
+        return $validation;
+    }
+
+    $data = bookingSubmissionData($post, $translations, $days);
+    $sent = sendBookingEmail([
+        "class" => $data["class"] ?? "-",
+        "level" => $data["level"] ?? "-",
+        "day" => $data["day"] ?? "-",
+        "slot" => $data["slot"] ?? "-",
+        "name" => $data["name"] ?: "-",
+        "email" => $data["email"],
     ]);
 
     return $sent

@@ -2,7 +2,6 @@
 
 require_once __DIR__ . "/includes/newsletter-db.php";
 require_once __DIR__ . "/includes/newsletter-slugs.php";
-require_once __DIR__ . "/includes/phpmailer.php";
 
 $path = parse_url($_SERVER["REQUEST_URI"], PHP_URL_PATH);
 if (!is_string($path) || !preg_match("~^/(en/)?blog/?$~D", $path, $matches)) {

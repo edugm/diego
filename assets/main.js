@@ -12,33 +12,56 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       bookingMessage.hidden = false;
-      bookingMessage.className = "form-message";
-      bookingMessage.textContent = "";
+      bookingMessage.className = "form-message form-message--loading";
+      bookingMessage.textContent = bookingForm.dataset.loadingMessage;
       bookingForm.setAttribute("aria-busy", "true");
 
       try {
-        const response = await fetch(bookingForm.dataset.endpoint, {
+        const data = new FormData(bookingForm);
+        const emailRequest = fetch(bookingForm.dataset.endpoint, {
           method: "POST",
-          body: new FormData(bookingForm),
+          body: data,
           headers: { Accept: "application/json" },
-        });
-        const result = await response.json();
+        }).then(async (response) => {
+          const result = await response.json();
 
-        if (
-          !result ||
-          !["success", "error"].includes(result.status) ||
-          typeof result.message !== "string" ||
-          (!response.ok && result.status !== "error")
-        ) {
+          if (
+            !result ||
+            !["success", "error"].includes(result.status) ||
+            typeof result.message !== "string" ||
+            (!response.ok && result.status !== "error")
+          ) {
+            throw new Error(bookingForm.dataset.errorMessage);
+          }
+          return { response, result };
+        });
+        const saveRequest = fetch(bookingForm.dataset.saveEndpoint, {
+          method: "POST",
+          body: data,
+          headers: { Accept: "application/json" },
+        }).then(async (response) => {
+          const result = await response.json();
+          if (!response.ok || result?.status !== "success") {
+            throw new Error("Contact storage failed.");
+          }
+        });
+        const [email, saved] = await Promise.allSettled([emailRequest, saveRequest]);
+        if (saved.status === "rejected") {
+          console.error("Contact storage failed.");
+        }
+        if (email.status === "rejected") {
           throw new Error(bookingForm.dataset.errorMessage);
         }
 
+        const { response, result } = email.value;
+        bookingMessage.className = "form-message";
         bookingMessage.classList.add(`form-message--${result.status}`);
         bookingMessage.textContent = result.message;
         if (response.ok && result.status === "success") {
           bookingForm.reset();
         }
       } catch {
+        bookingMessage.className = "form-message";
         bookingMessage.classList.add("form-message--error");
         bookingMessage.textContent = bookingForm.dataset.errorMessage;
       } finally {
