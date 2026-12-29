@@ -2,7 +2,6 @@
 $locale = isset($locale) ? $locale : "es";
 include __DIR__ . "/includes/locale.php";
 
-$is_home = true;
 include __DIR__ . "/includes/header.php";
 ?>
 

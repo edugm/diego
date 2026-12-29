@@ -87,8 +87,9 @@ def main():
             assert status == 200 and "<p>Texto &amp; más</p>".encode() in article_page
             assert article_page.index(b'class="article-page"') < article_page.index(b'id="contacto"') < article_page.index(b'class="main-footer"')
             header = article_page.split(b"</header>", 1)[0]
-            assert b'href="#contacto"' in header and b'nav-toggle' not in header
-            assert b'class="main-nav"' not in header
+            assert b'class="header-language"' in header and b'alt="Movent"' in header
+            assert header.count(b"<a ") == 2 and b'href="#contacto"' not in header
+            assert b'nav-toggle' not in header and b'class="main-nav"' not in header
             assert (b'<html lang="en">' if path.startswith("en/") else b'<html lang="es">') in article_page
         assert public("blog/no-existe")[0] == 404
         status, saved = public("newsletter-image.php?id=" + ids[-1])

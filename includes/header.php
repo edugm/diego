@@ -46,7 +46,7 @@
         in_array($_SERVER["HTTP_HOST"], ["localhost", "127.0.0.1"], true);
     $cssHref = $isDevelopment
         ? "/assets/style.css"
-        : "/assets/style.css?v=20261229-4";
+        : "/assets/style.css?v=20261229-5";
     ?>
     <link rel="stylesheet" href="<?php echo htmlspecialchars($cssHref); ?>">
     <link rel="stylesheet" href="/assets/vendor/flatpickr.min.css">
@@ -55,7 +55,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
-    <script src="/assets/navigation.js?v=20261229-1" defer></script>
 </head>
 
 
@@ -65,8 +64,6 @@ $scheme =
 
 $baseUrl = $scheme . "://" . $_SERVER["HTTP_HOST"];
 
-$working_method_url =
-    $locale === "en" ? "/en/working-method" : "/metodo-de-trabajo";
 ?>
 
 <body>
@@ -77,11 +74,6 @@ $working_method_url =
                     <img src="/assets/images/logo-negro-texto.png" alt="Movent">
                 </a>
             </div>
-            <a class="header-reserve" href="#contacto"><?php echo htmlspecialchars(
-                $t["hero_cta_primary"],
-                ENT_QUOTES,
-                "UTF-8",
-            ); ?></a>
             <a class="header-language" href="<?php echo htmlspecialchars(
                 $lang_switch_url,
                 ENT_QUOTES,
