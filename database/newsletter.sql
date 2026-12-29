@@ -47,6 +47,29 @@ CREATE TABLE newsletter_subscribers (
     subscribed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+CREATE TABLE newsletter_daily_runs (
+    publication_date DATE NOT NULL PRIMARY KEY,
+    status ENUM('sending', 'sent') NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE newsletter_daily_run_articles (
+    publication_date DATE NOT NULL,
+    article_id INT UNSIGNED NOT NULL,
+    PRIMARY KEY (publication_date, article_id),
+    FOREIGN KEY (publication_date) REFERENCES newsletter_daily_runs (publication_date) ON DELETE CASCADE,
+    FOREIGN KEY (article_id) REFERENCES newsletter_articles (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE newsletter_daily_campaigns (
+    publication_date DATE NOT NULL,
+    locale CHAR(2) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    campaign_id BIGINT UNSIGNED NULL,
+    status ENUM('creating', 'created', 'sending', 'scheduled', 'sent') NOT NULL,
+    PRIMARY KEY (publication_date, locale),
+    FOREIGN KEY (publication_date) REFERENCES newsletter_daily_runs (publication_date) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 CREATE TABLE contact_requests (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
     class_name VARCHAR(100) NULL,

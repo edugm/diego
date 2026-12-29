@@ -672,10 +672,7 @@ main > .article-page + section {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.65), transparent 22%),
-    linear-gradient(rgba(102, 129, 126, 0.4), rgba(102, 129, 126, 0.4)),
-    url("images/lucas2.webp") center center / cover no-repeat;
+  background: url("images/lucas2.webp") center center / cover no-repeat;
   pointer-events: none;
 }
 .hero--home .hero-content {
@@ -1974,10 +1971,14 @@ main > .article-page + section {
   animation: booking-spin 0.8s linear infinite;
 }
 @keyframes booking-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .form-message--loading::before { animation: none; }
+  .form-message--loading::before {
+    animation: none;
+  }
 }
 .form-message--success {
   background: #ecfdf5;

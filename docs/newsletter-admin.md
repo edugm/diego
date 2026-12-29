@@ -2,8 +2,8 @@
 
 Este panel permite consultar solicitudes de contacto y crear, editar y eliminar artículos con título,
 imagen, texto enriquecido, fecha de publicación y estado de publicación. Solo los
-artículos publicados aparecen en la web. No envía campañas de newsletter, no hay
-registro público ni gestión de roles.
+artículos publicados aparecen en la web. El envío de campañas se realiza desde
+un proceso CLI independiente. No hay registro público ni gestión de roles.
 
 ## Preparación
 
@@ -25,6 +25,12 @@ registro público ni gestión de roles.
    Si la instalación es anterior al formulario de suscripción, importa una vez
    [newsletter-subscribers.sql](../database/newsletter-subscribers.sql) con un
    usuario que pueda crear tablas.
+
+   Si la instalación es anterior al proceso diario de newsletter, importa una
+   vez [newsletter-daily-runs.sql](../database/newsletter-daily-runs.sql).
+   Después importa una vez
+   [newsletter-daily-campaigns.sql](../database/newsletter-daily-campaigns.sql).
+   Si las tablas de ejecuciones ya existen, importa solo la segunda migración.
 
    Si la instalación es anterior al registro de contactos, importa una vez
    [contact-requests.sql](../database/contact-requests.sql) **antes** de
@@ -75,6 +81,69 @@ y permiso para crearla si aún no existe. No la sobrescribas en los despliegues.
 Incluye tanto esta carpeta como MySQL en las copias de seguridad. Las sesiones
 siguen guardándose en MySQL. Este almacenamiento no es apto para el disco
 efímero de App Engine sin un volumen persistente compartido.
+
+## Newsletter diaria
+
+El proceso [newsletter-daily.php](../scripts/newsletter-daily.php)
+selecciona los artículos con fecha igual al día de MySQL y `published = false`.
+Prepara un resumen con todos ellos por idioma, usando castellano cuando falta una
+traducción. Los artículos ya publicados no se incluyen.
+
+Antes de programarlo:
+
+1. Configura `BREVO_NEWSLETTER_API_KEY` con una clave independiente de la del
+   formulario, con permisos para campañas de email y contactos. El remitente
+   opcional `BREVO_NEWSLETTER_FROM_EMAIL` debe estar verificado en Brevo; si
+   falta, se usa el remitente del formulario. El nombre se configura con
+   `BREVO_NEWSLETTER_FROM_NAME` y por defecto es `Movent`.
+2. Crea en Brevo dos listas vacías con los nombres exactos `Newsletter ES` y
+   `Newsletter EN`. Son exclusivas de este proceso: no gestiones sus contactos
+   manualmente salvo para corregir incidencias con el cron detenido.
+   Si contienen direcciones que no corresponden a los suscriptores locales de
+   ese idioma, el proceso se detiene sin enviar.
+3. Configura y comprueba la página de baja de Brevo. Cada resumen incluye su
+   enlace de baja global. Brevo conserva las bajas; no elimines sus contactos
+   bloqueados ni los vuelvas a suscribir manualmente sin consentimiento. La
+   base local conserva las suscripciones y no recibe las bajas de Brevo.
+4. Comprueba los requisitos de privacidad y los límites y validación de la
+   cuenta de Brevo. El sandbox del formulario **no se aplica** a estas campañas:
+   ejecutar el proceso puede enviar correos reales.
+
+El proceso sincroniza las altas locales sin desbloquear contactos y respeta las
+bajas de Brevo. Si una persona está dada de baja en una lista y activa en la
+otra, se detiene para evitar enviarle por accidente. No elimina contactos
+ajenos de las listas: informa del problema para su revisión.
+
+La publicación manual sigue disponible. El panel publica inmediatamente los
+artículos nuevos con fecha de hoy, por lo que estos no entrarán en el resumen
+salvo que se desmarquen antes de que pase el cron.
+
+El proceso crea una campaña por idioma con suscriptores activos. Primero crea
+los borradores y después solicita su envío. Solo publica los artículos cuando
+Brevo confirma que todas las campañas de esa ejecución están en estado `sent`.
+Consulta el estado durante un minuto; si aún están en cola, las comprueba de
+nuevo en la siguiente ejecución. Una campaña pendiente bloquea el envío de otra
+para no modificar sus listas antes de que termine; si pasa al día siguiente,
+los artículos del día anterior no se recuperan para enviar.
+
+El día se obtiene de MySQL. Un bloqueo y un registro diario evitan ejecuciones
+simultáneas y nuevos envíos del mismo día. No se incluyen artículos añadidos
+después de una ejecución completada. Si no hay suscriptores activos, no se
+publican los artículos. Si una petición queda en estado incierto o una campaña
+se suspende, el proceso requiere revisión manual y no la reenvía. Consulta sus
+identificadores y estados en `newsletter_daily_campaigns` y en Brevo antes de
+tomar medidas: un fallo de conexión no demuestra que la campaña no se enviara.
+El estado `sent` de Brevo no garantiza la entrega en todas las bandejas.
+
+Con todo configurado, un ejemplo de cron diario en un servidor Unix es:
+
+```cron
+0 8 * * * /usr/bin/php /ruta/al/proyecto/scripts/newsletter-daily.php >> /ruta/privada/newsletter-cron.log 2>&1
+```
+
+Adapta las rutas y revisa la zona horaria del servidor y de MySQL. El usuario
+del cron necesita PHP CLI con `pdo_mysql` y `curl`, acceso a la configuración,
+a la base y a Brevo; protege el archivo de registro.
 
 ## Migración de imágenes existentes
 
@@ -128,8 +197,8 @@ Si el puerto ya está en uso, usa otro puerto tanto en el comando como en la URL
 - La portada permite suscribirse por AJAX, tras aceptar recibir la newsletter.
   La tabla `newsletter_subscribers` guarda el email, el idioma y la fecha de
   suscripción; los correos repetidos no crean registros adicionales. Todavía
-  no hay confirmación por correo, baja automática ni gestión de suscriptores
-  en el panel. Antes de enviar campañas, implementa la gestión de bajas y revisa
+  no hay confirmación por correo ni gestión de suscriptores en el panel. Las
+  bajas de campañas se gestionan en Brevo, no se borran de la tabla local. Revisa
   la información de privacidad y los requisitos legales aplicables.
 - Las imágenes son obligatorias al crear un artículo y opcionales al editarlo.
   Se aceptan JPEG, PNG y WebP de hasta 4 MB y 40 megapíxeles. El servidor PHP
@@ -159,8 +228,8 @@ Si el puerto ya está en uso, usa otro puerto tanto en el comando como en la URL
   La URL se asigna al crear el artículo y no cambia al editar su título; los
   títulos repetidos reciben un sufijo numérico. Al crear un artículo con fecha
   de hoy se publica inmediatamente; con fecha futura queda sin publicar.
-  Todavía no existe publicación automática para las fechas futuras ni envío de
-  correos. La fecha se guarda sin hora y se compara con el día de MySQL.
+  El proceso diario envía los artículos sin publicar de la fecha de MySQL.
+  La fecha se guarda sin hora y se compara con el día de MySQL.
   No se permiten fechas anteriores a hoy al crear ni anteriores a la creación
   del artículo al editar. El estado se puede cambiar manualmente al editar.
   El título y el texto en inglés son opcionales. En `/en` se muestra cada uno si
@@ -191,6 +260,12 @@ Para comprobar el acceso al listado y los campos mostrados, importa el esquema
 completo en otra base desechable vacía, configura sus variables `DB_*` y ejecuta
 `python tests/contact_admin.py`. La prueba inicia un servidor local, crea un
 usuario y una solicitud de prueba, y no envía correos.
+Para comprobar la selección y publicación del proceso diario sin enviar correos,
+importa el esquema completo en una base desechable vacía cuyo nombre contenga
+`test` o `prueba`, configura sus variables `DB_*` y ejecuta
+`php tests/newsletter_daily.php`. La prueba utiliza un transporte simulado.
+Para comprobar la sincronización de contactos, las bajas y las peticiones de
+campaña sin conectar a Brevo, ejecuta `php -n tests/newsletter_brevo.php`.
 Para comprobar la interacción AJAX y los mensajes de éxito y error, ejecuta
 `node tests/newsletter_signup_ui.js`.
 Para comprobar la generación y el recorte de miniaturas, ejecuta
