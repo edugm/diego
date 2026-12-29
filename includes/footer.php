@@ -24,6 +24,16 @@
         </div>
     </footer>
 
+    <a class="whatsapp-link" href="https://wa.me/34679880933" target="_blank" rel="noopener noreferrer"
+        aria-label="<?php echo htmlspecialchars($t["whatsapp_link"], ENT_QUOTES, "UTF-8"); ?>">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <path d="M25.5 15.5a9.5 9.5 0 0 1-14 8.4L6.5 25.5 8 20.6a9.5 9.5 0 1 1 17.5-5.1Z"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            <path d="M11.5 10.5c-.7.4-1.1 1.1-1.1 1.8 0 3 5.3 8.3 8.4 8.3.8 0 1.5-.5 1.8-1.2l.5-1.1-3-1.5-1 1c-1.3-.6-2.7-2-3.3-3.3l.9-1-1.5-3-1.7.5Z"
+                fill="currentColor" />
+        </svg>
+    </a>
+
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <script src="/assets/vendor/flatpickr.min.js" defer></script>
     <?php

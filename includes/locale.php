@@ -55,6 +55,7 @@ $translations = [
         "nav_philosophy" => "Filosofía",
         "nav_about" => "Quiénes Somos",
         "nav_lang" => "English",
+        "whatsapp_link" => "Contactar por WhatsApp",
         "eyebrow_location" => "Movent • Dénia",
         "hero_title" =>
             "Movimiento, fuerza y atención para vivir con más energía.",
@@ -406,6 +407,7 @@ $translations = [
         "nav_philosophy" => "Philosophy",
         "nav_about" => "About",
         "nav_lang" => "Español",
+        "whatsapp_link" => "Contact us on WhatsApp",
         "eyebrow_location" => "Movent • Dénia",
         "hero_title" =>
             "Movement, strength and awareness to live with more energy.",

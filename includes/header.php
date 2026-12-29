@@ -46,7 +46,7 @@
         in_array($_SERVER["HTTP_HOST"], ["localhost", "127.0.0.1"], true);
     $cssHref = $isDevelopment
         ? "/assets/style.css"
-        : "/assets/style.css?v=20261229-5";
+        : "/assets/style.css?v=20261229-6";
     ?>
     <link rel="stylesheet" href="<?php echo htmlspecialchars($cssHref); ?>">
     <link rel="stylesheet" href="/assets/vendor/flatpickr.min.css">
