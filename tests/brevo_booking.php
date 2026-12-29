@@ -160,6 +160,49 @@ if (
         "The disposable database already contains contact_requests.",
     );
 }
+$db->exec(
+    "CREATE TABLE contact_requests (
+        id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        name VARCHAR(100) NOT NULL,
+        email VARCHAR(254) NOT NULL,
+        class_name VARCHAR(100) NULL,
+        level VARCHAR(100) NULL,
+        preferred_day DATE NULL,
+        time_slot VARCHAR(100) NULL,
+        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+);
+$db->exec(
+    "INSERT INTO contact_requests (name, email, class_name, level, preferred_day, time_slot)
+     VALUES ('Test', 'test@example.test', 'Fuerza', 'Nivel', '2027-01-04', 'Mañana')",
+);
+$db->exec(
+    file_get_contents(
+        __DIR__ . "/../database/contact-requests-remove-personal-data.sql",
+    ),
+);
+$columns = $db
+    ->query("SHOW COLUMNS FROM contact_requests")
+    ->fetchAll(PDO::FETCH_COLUMN);
+check(
+    !in_array("name", $columns, true) && !in_array("email", $columns, true),
+    "Migration must remove personal data columns.",
+);
+$migrated = $db
+    ->query(
+        "SELECT class_name, level, preferred_day, time_slot FROM contact_requests",
+    )
+    ->fetch(PDO::FETCH_ASSOC);
+check(
+    $migrated === [
+        "class_name" => "Fuerza",
+        "level" => "Nivel",
+        "preferred_day" => "2027-01-04",
+        "time_slot" => "Mañana",
+    ],
+    "Migration must preserve the other contact fields.",
+);
+$db->exec("DROP TABLE contact_requests");
 $db->exec(file_get_contents(__DIR__ . "/../database/contact-requests.sql"));
 
 require __DIR__ . "/../includes/locale.php";
@@ -174,8 +217,6 @@ $post = [
     "slot" => "manana",
 ];
 $expectedContact = [
-    "name" => "Cliente",
-    "email" => "client@example.test",
     "class_name" => $translations["es"]["booking_classes"]["fuerza"],
     "level" => $translations["es"]["booking_levels"]["antes"],
     "preferred_day" => $day,
@@ -196,6 +237,17 @@ foreach (["es", "en"] as $language) {
     check(
         $result["message"] === $translations[$language]["booking_ok"],
         "Unexpected success message.",
+    );
+    $payload = json_decode(
+        $GLOBALS["request_options"][CURLOPT_POSTFIELDS],
+        true,
+    );
+    check(
+        $payload["replyTo"] === [
+            "email" => "client@example.test",
+            "name" => "Cliente",
+        ],
+        "The email must still include the contact details.",
     );
 
     $GLOBALS["mock_status"] = 401;
@@ -231,7 +283,7 @@ $result = saveBookingSubmission(
 check($result["status"] === "success", "Contact storage should succeed.");
 $saved = $db
     ->query(
-        "SELECT name, email, class_name, level, preferred_day, time_slot FROM contact_requests",
+        "SELECT class_name, level, preferred_day, time_slot FROM contact_requests",
     )
     ->fetch(PDO::FETCH_ASSOC);
 check($saved === $expectedContact, "Unexpected stored contact.");

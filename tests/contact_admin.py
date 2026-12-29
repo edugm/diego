@@ -1,6 +1,7 @@
 """Exercise contact storage and admin access on a disposable MySQL database."""
 
 import http.cookiejar
+from datetime import date
 import os
 import re
 import socket
@@ -73,6 +74,17 @@ try:
     assert day
     day = day.group(1).decode()
 
+    status, login = request("admin/login.php")
+    token = re.search(rb'name="csrf" value="([a-f0-9]+)"', login)
+    assert status == 200 and token
+    status, _ = request(
+        "admin/login.php",
+        {"csrf": token.group(1).decode(), "email": admin_email, "password": admin_password},
+    )
+    assert status == 200
+    status, page = request("admin/contacts.php")
+    assert status == 200 and "Todavía no hay solicitudes".encode() in page
+
     fields = {
         "form": "booking",
         "locale": "es",
@@ -88,26 +100,54 @@ try:
     status, _ = request("includes/booking-save.php", fields)
     assert status == 200, "Storage must succeed independently of email delivery."
 
-    status, login = request("admin/login.php")
-    token = re.search(rb'name="csrf" value="([a-f0-9]+)"', login)
-    assert status == 200 and token
-    status, _ = request(
-        "admin/login.php",
-        {"csrf": token.group(1).decode(), "email": admin_email, "password": admin_password},
-    )
-    assert status == 200
     status, page = request("admin/contacts.php")
-    assert status == 200
+    assert status == 200 and b"<table" in page and b"<th" in page
+    weekdays = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+    chosen_day = f"{weekdays[date.fromisoformat(day).weekday()]} {day}"
     for expected in (
-        contact_email.encode(),
-        b"Cliente &amp; amigo",
         b"Fuerza",
         b"He entrenado antes",
-        day.encode(),
+        chosen_day.encode(),
         "Mañana apertura - 13:00".encode(),
     ):
         assert expected in page
-    assert b"<b>amigo</b>" not in page
+    assert contact_email.encode() not in page and b"Cliente" not in page
+    assert b'<th scope="col">Nombre</th>' not in page
+    assert b'<th scope="col">Email</th>' not in page
+    assert b"Paginaci" not in page
+
+    subprocess.run(
+        [
+            "php",
+            "-r",
+            'require "includes/newsletter-db.php"; '
+            '$q = newsletterDb()->prepare("INSERT INTO contact_requests '
+            '(class_name, preferred_day, created_at) VALUES (?, ?, ?)"); '
+            'for ($i = 0; $i < 20; $i++) { '
+            '$q->execute([sprintf("Prueba <%02d>", $i), '
+            'sprintf("2024-01-%02d", $i + 1), "2001-01-01 00:00:00"]); }',
+        ],
+        check=True,
+        capture_output=True,
+    )
+    status, page = request("admin/contacts.php")
+    assert status == 200 and len(re.findall(rb"<tr(?:\s|>)", page)) == 21
+    assert chosen_day.encode() in page
+    assert b"Prueba &lt;00&gt;" not in page
+    assert b"Prueba &lt;19&gt;" in page and b"Prueba <19>" not in page
+    for number in range(1, 7):
+        assert f"{weekdays[number]} 2024-01-{number + 1:02d}".encode() in page
+    assert "Página 1 de 2".encode() in page and b'href="?page=2"' in page
+
+    status, page = request("admin/contacts.php?page=2")
+    assert status == 200 and len(re.findall(rb"<tr(?:\s|>)", page)) == 2
+    assert b"Prueba &lt;00&gt;" in page and chosen_day.encode() not in page
+    assert "lunes 2024-01-01".encode() in page
+    assert "Página 2 de 2".encode() in page and b'href="?page=1"' in page
+    status, page = request("admin/contacts.php?page=999")
+    assert status == 200 and "Página 2 de 2".encode() in page
+    for query in ("page=0", "page=abc", "page[]=1", "page=999999999999999999999"):
+        assert request("admin/contacts.php?" + query)[0] == 400
     print("Contact admin checks passed.")
 finally:
     server.terminate()

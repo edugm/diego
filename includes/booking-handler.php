@@ -92,12 +92,10 @@ function saveBookingSubmission(
 
     try {
         $query = newsletterDb()->prepare(
-            "INSERT INTO contact_requests (name, email, class_name, level, preferred_day, time_slot)
-             VALUES (?, ?, ?, ?, ?, ?)",
+            "INSERT INTO contact_requests (class_name, level, preferred_day, time_slot)
+             VALUES (?, ?, ?, ?)",
         );
         $query->execute([
-            $data["name"],
-            $data["email"],
             $data["class"],
             $data["level"],
             $data["preferred_day"],

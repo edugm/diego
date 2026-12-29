@@ -30,6 +30,12 @@ registro público ni gestión de roles.
    [contact-requests.sql](../database/contact-requests.sql) **antes** de
    desplegar esta versión para poder guardar las solicitudes de contacto.
 
+   Si la tabla de contactos ya existe con nombre y email, importa una vez
+   [contact-requests-remove-personal-data.sql](../database/contact-requests-remove-personal-data.sql).
+   Esta migración elimina de forma irreversible esos datos de la tabla. Pon la
+   web y el panel en mantenimiento y aplica la migración junto al despliegue:
+   las versiones anterior y nueva requieren esquemas distintos.
+
    En una instalación existente sin fecha ni estado de publicación, haz una
    copia de seguridad e importa una vez
    [newsletter-publication.sql](../database/newsletter-publication.sql), con la
@@ -107,9 +113,12 @@ Si el puerto ya está en uso, usa otro puerto tanto en el comando como en la URL
 
 ## Límites y funcionamiento
 
-- La sección **Contactos** del panel muestra cada solicitud del formulario,
-  con nombre, email, clase, nivel, fecha, franja y momento de recepción. Se guarda
-  independientemente del envío a Brevo. Con JavaScript ambas peticiones se
+- La sección **Contactos** del panel muestra las solicitudes en una tabla de
+  20 filas por página, ordenadas por recepción, de la más reciente a la más
+  antigua. Incluye clase, nivel, día de la semana y fecha elegida, franja y
+  momento de recepción; no almacena nombre ni email. Cada solicitud se guarda
+  independientemente del envío a Brevo.
+  Con JavaScript ambas peticiones se
   realizan en paralelo y se espera a que terminen antes de mostrar el resultado
   del email. Si falla el guardado, se registra el error sin afectar al envío ni
   al resultado mostrado. Si falla el envío, la solicitud puede quedar guardada y
